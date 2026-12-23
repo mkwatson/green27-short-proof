@@ -1,42 +1,151 @@
 EXIT=0
-✔ [2006/2046] Built SpotProgram.Exit (1.4s)
-✔ [2007/2046] Built SpotProgram.Incidence (1.4s)
-✔ [2008/2046] Built SpotProgram.Clusters (1.6s)
-✔ [2009/2046] Built SpotProgram.Slices (2.1s)
-✔ [2010/2046] Built SpotProgram.Statement (1.9s)
-✔ [2011/2046] Built SpotProgram.CappedSum (2.0s)
-✔ [2012/2046] Built SpotProgram.ColorPath (2.5s)
-✔ [2013/2046] Built SpotProgram.ScaleWindow (2.5s)
-✔ [2014/2046] Built SpotProgram.ScoreNet (3.4s)
-✔ [2015/2046] Built SpotProgram.SumCounts (3.2s)
-✔ [2016/2046] Built SpotProgram.ColorLists (1.8s)
-✔ [2017/2046] Built SpotProgram.Readiness (2.3s)
-✔ [2018/2046] Built SpotProgram.Net (2.5s)
-✔ [2019/2046] Built SpotProgram.SmallCost (3.5s)
-✔ [2020/2046] Built SpotProgram.ColorBatch (2.0s)
-✔ [2021/2046] Built SpotProgram.ColorSelect (1.7s)
-✔ [2022/2046] Built SpotProgram.NetCover (2.5s)
-✔ [2023/2046] Built SpotProgram.ColorRows (1.6s)
-✔ [2024/2046] Built SpotProgram.NetThin (2.2s)
-✔ [2025/2046] Built SpotProgram.ColorSplit (2.2s)
-✔ [2026/2046] Built SpotProgram.Radius (2.4s)
-✔ [2027/2046] Built SpotProgram.ColorScale (1.5s)
-✔ [2028/2046] Built SpotProgram.NetTable (2.9s)
-✔ [2029/2046] Built SpotProgram.RadiusPair (1.0s)
-✔ [2030/2046] Built SpotProgram.Residual (2.2s)
-✔ [2031/2046] Built SpotProgram.ShiftNet (2.4s)
-✔ [2032/2046] Built SpotProgram.ColorCost (2.7s)
-✔ [2033/2046] Built SpotProgram.RadiusStep (2.3s)
-✔ [2034/2046] Built SpotProgram.BuildLayout (2.3s)
-✔ [2035/2046] Built SpotProgram.RadiusRun (1.8s)
-✔ [2036/2046] Built SpotProgram.RadiusDescend (1.8s)
-✔ [2037/2046] Built SpotProgram.ShiftRadii (2.3s)
-✔ [2038/2046] Built SpotProgram.RadiusCost (2.1s)
-✔ [2039/2046] Built SpotProgram.Cheap (2.6s)
-✔ [2040/2046] Built SpotProgram.Compression (3.4s)
-✔ [2041/2046] Built SpotProgram.ColorStage (2.4s)
-✔ [2042/2046] Built SpotProgram.ColorProfile (2.9s)
-✔ [2043/2046] Built SpotProgram.PrimeLower (2.1s)
-✔ [2044/2046] Built SpotProgram.ColorFinish (1.6s)
-✔ [2045/2046] Built SpotProgram (1.4s)
-Build completed successfully (2046 jobs).
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Staircase/TrailUniform.lean:191:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3485/3508] Built HFold.Generators (2.9s)
+⚠ [3486/3508] Built Staircase.TrailCancel (2.0s)
+warning: Staircase/TrailCancel.lean: imports `Mathlib.Data.Finset.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailCancel.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailCancel.lean:20:0: automatically included section variable(s) unused in theorem `Green27.M4.Trail.Cancel.keep_disjoint`:
+  [Fintype N]
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype N] [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Staircase/TrailCancel.lean:26:0: automatically included section variable(s) unused in theorem `Green27.M4.Trail.Cancel.keep_card`:
+  [Fintype N]
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype N] [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Staircase/TrailCancel.lean:82:0: automatically included section variable(s) unused in theorem `Green27.M4.Trail.Cancel.sum_word`:
+  [DecidableEq N]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq N] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3487/3508] Built Staircase.TrailSquare (3.2s)
+⚠ [3488/3508] Built CollisionWalk.Order (2.8s)
+warning: CollisionWalk/Order.lean:78:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [3489/3508] Built Staircase.TrailTransfer (4.2s)
+✔ [3490/3508] Built Staircase.TrailDouble (2.8s)
+⚠ [3491/3508] Built Staircase.TrailCost (3.0s)
+warning: Staircase/TrailCost.lean:61:33: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Staircase/TrailCost.lean:61:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3492/3508] Built Staircase.TrailFinish (3.1s)
+warning: Staircase/TrailFinish.lean:28:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3493/3508] Built HFold.CappedSums (4.4s)
+warning: HFold/CappedSums.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HFold/CappedSums.lean:103:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: HFold/CappedSums.lean:275:0: automatically included section variable(s) unused in theorem `HFold.NoUniqueSumsH.capped`:
+  [Finite G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Finite G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3494/3508] Built CollisionWalk.DistinctPairs (4.2s)
+warning: CollisionWalk/DistinctPairs.lean:52:5: Variable name `hU` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollisionWalk/DistinctPairs.lean:52:18: Variable name `hV` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hV
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3495/3508] Built Staircase.TrailProduct (3.5s)
+warning: Staircase/TrailProduct.lean: imports `Mathlib.Algebra.BigOperators.Option` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3496/3508] Built HFold.Lower (2.8s)
+warning: HFold/Lower.lean:29:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: HFold/Lower.lean:38:14: This simp argument is unused:
+  Nat.card_zmod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [hp.minFac_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: HFold/Lower.lean:51:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+⚠ [3497/3508] Built Staircase.TrailToSquare (3.8s)
+warning: Staircase/TrailToSquare.lean:121:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Staircase/TrailToSquare.lean:121:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3498/3508] Built Staircase.TrailMatches (5.2s)
+✔ [3499/3508] Built HFold (2.5s)
+⚠ [3501/3508] Built Staircase.TrailProduce (3.2s)
+warning: Staircase/TrailProduce.lean:71:33: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Staircase/TrailProduce.lean:71:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+⚠ [3502/3508] Built Staircase.TrailMain (2.9s)
+warning: Staircase/TrailMain.lean:30:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [3503/3508] Built Staircase.GroupStaircase (2.8s)
+⚠ [3504/3508] Built CollisionWalk.Four (3.3s)
+warning: CollisionWalk/Four.lean:65:2: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [3505/3508] Built Staircase (2.5s)
+✔ [3507/3508] Built CollisionWalk (2.5s)
+Build completed successfully (3508 jobs).

@@ -11,7 +11,7 @@ This repository gives a **different, self-contained proof of the lower bound m(p
   - A difference graph and packing estimates replace frequency grouping.
   - The core counts sums by the endpoints of trails with distinct colors, by induction on sum length.
 
-The upper bound m(p) = O((log p)²) is Li's and is not reproduced here.
+The project also proves several related results; see [Further results](#further-results-all-lean-verified-same-mathlib-only-project).
 
 **AI assistance.** This work was produced with AI assistance (OpenAI Codex with GPT-6.3 Astra, and Anthropic Claude) and checked in Lean. It has not been peer reviewed. The Lean statements are the reliable part; please read them before relying on the paper. We make no claim of priority beyond what is stated here.
 
@@ -22,7 +22,35 @@ The upper bound m(p) = O((log p)²) is Li's and is not reproduced here.
 | [`Green27.Color.prime_lower`](SpotProgram/PrimeLower.lean) | For every prime p and nonempty A ⊆ Z/pZ with no unique pair sum, \|A\| ≥ c(log p)², with one absolute c > 0. The statement uses no project definitions. |
 | [`Spot.Blueprint.problem27_by_paths`](SpotProgram/ColorFinish.lean) | ∃ c > 0, ∀ prime p ≥ 3, c(log p)² ≤ m(p), with m as defined in [Statement.lean](SpotProgram/Statement.lean). |
 
-Both depend only on the standard axioms `propext`, `Classical.choice` and `Quot.sound` ([audit.log](audit.log)). The source has no `sorry`, `admit` or `native_decide`. An independent kernel check (lean4export plus Nanoda) accepted all 21,571 declarations ([verify.log](verify.log)). The proof of the set theorem is 37 modules and 5,423 lines ([measure.log](measure.log)).
+The original and ported theorems use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The audit transcript lists the checked declarations. An independent kernel replay accepted the initial lower-bound proof before the port. [Axiom audit](audit.log) · [Initial kernel replay](verify.log)
+
+| Additional result | Entry point |
+|---|---|
+| Staircase upper bound over integer moduli | [ThreeReps.staircase](ThreeReps/Staircase.lean) |
+| Exact prime staircase and four-representation exponent | [Green27.M4.Trail.staircase_limit and four_limit](Staircase/TrailMain.lean) |
+| Finite-group staircase and coincidence patterns | [Green27.Coincidence.group_staircase and Pattern.pair_order](Staircase/GroupStaircase.lean) |
+| Unordered h-fold upper and lower estimates | [HFold.mh_upper](HFold/Bound.lean) · [HFold.mh_lower](HFold/Lower.lean) |
+| Collision Walk and bounded-multiplicity and popular-difference applications | [Collision Walk](CollisionWalk/Collision.lean) · [Capped sums](HFold/CappedSums.lean) · [Popular differences](CollisionWalk/PopularDimension.lean) |
+| Distinct-input and pair-representation orders | [Distinct inputs](CollisionWalk/DistinctPairs.lean) · [Problem 27 order](CollisionWalk/Order.lean) · [Four representations](CollisionWalk/Four.lean) |
+| Original explicit Problem 27 coefficient | [Spot.Blueprint.problem27_by_paths_explicit](SpotProgram/ColorFinish.lean) |
+
+## Further results (all Lean-verified, same Mathlib-only project)
+
+Write M_k(p) for the least size of a nonempty A ⊆ Z/pZ in which every attained sum a+b has at least k unordered representations, and h(k) = min{h : C(2h,h) ≥ 2k}. In a finite abelian group G, P is the least prime factor of |G|.
+
+| Lean declaration | Statement |
+|---|---|
+| `Green27.M4.Trail.staircase_limit` | For every fixed k ≥ 2, log M_k(p) / log log p → h(k) as p → ∞ through primes. That is, M_k(p) = (log p)^{h(k)+o(1)}. |
+| `Green27.M4.Trail.four_limit` | M_4(p) = (log p)^{3+o(1)}. |
+| `ThreeReps.staircase` | M_k(p) ≤ K(log p)^{h(k)} for all k ≥ 2 and all p ≥ 2k−1, with one absolute K. |
+| `Green27.Coincidence.group_staircase` | The same exponent law in every finite abelian group, with P in place of p. |
+| `HFold.mh_lower`, `HFold.mh_upper` | For h-fold sums (every h-multiset has a different one with the same sum), the minimum size is (log p)^{2+o(1)} for each fixed h ≥ 3. |
+| `Green27.Walk.collisionWalk` | The Collision Walk theorem: a local "payment" condition on rewrite rules forces a route beating averages. Several results above are re-derived through it. |
+| `Green27.Walk.popular_difference_dimension` and relatives | Dimension bounds for sets with popular differences and for a+2b patterns. |
+| `Green27.distinctInputs_order` | Sums with distinct inputs in groups of odd order: the minimum is Θ((log P)²). |
+| `Spot.Blueprint.problem27_by_paths_explicit` | An explicit constant c in m(p) ≥ c(log p)². It is valid but astronomically small. |
+
+We know of no prior result giving the exact exponents h(k) for k ≥ 4, but we have not completed a thorough literature check. Corrections are welcome. Earlier bounds for M_k are due to Łuczak and Schoen (2008). The ternary construction in `HFold.mh_upper` follows Li's upper-bound construction.
 
 ## Reading guide
 
@@ -44,9 +72,11 @@ Section numbers refer to the paper ([PDF](Green27.pdf), [Markdown](PROOF.md)).
 
 ```sh
 lake exe cache get   # Mathlib cache
-lake build SpotProgram
+lake build
 lake env lean Audit.lean   # prints the statements and their axioms
 ```
+
+The additional library entry points are `ThreeReps`, `Staircase`, `HFold`, and `CollisionWalk`. The default build includes all five libraries. Run `lake env lean Audit.lean` for the declarations and their axioms.
 
 The project uses Lean 4.35.0 ([lean-toolchain](lean-toolchain)) and the pinned Mathlib in [lake-manifest.json](lake-manifest.json). [check](check) reruns the independent kernel replay; it needs `lean4export` and `nanoda`.
 

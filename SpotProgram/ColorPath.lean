@@ -152,7 +152,8 @@ private theorem trail {U : Finset G} {L : Finset ι}
         by rw [sum_insert ht]; abel⟩
 
 
-private theorem one_trail (hp : -P = P) (hs : ∀ i ∈ I, WeightedSupply B P μ d (x i))
+/-- A weighted cover forces a trail whose colors are distinct. -/
+theorem one_trail (hp : -P = P) (hs : ∀ i ∈ I, WeightedSupply B P μ d (x i))
     (h : r*(∑ a ∈ B, μ a) < I.card*d) :
     ∃ S ⊆ I, S.card = r+1 ∧ ∃ T ⊆ S, 2*T.card ≤ S.card ∧
       ∃ b ∈ B-B, ∃ e ∈ S.card • P, ∑ i ∈ S, x i = b+e+2 • (∑ i ∈ T, x i) := by

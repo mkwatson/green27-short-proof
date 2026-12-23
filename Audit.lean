@@ -1,4 +1,8 @@
 import SpotProgram
+import ThreeReps
+import CollisionWalk
+import HFold
+import Staircase
 
 #print Green27.NoUniqueSums
 #print Green27.minimum
@@ -32,6 +36,46 @@ import SpotProgram
 #print axioms Green27.Color.profile
 #print axioms Green27.Color.prime_lower
 #print axioms Spot.Blueprint.problem27_by_paths
+#print axioms Spot.Blueprint.problem27_by_paths_explicit
+#print axioms ThreeReps.staircase
+#print axioms Green27.Walk.pays_of_transport
+#print axioms Green27.Walk.pays_iff_one
+#print axioms Green27.Walk.simultaneous
+#print axioms Green27.Walk.collisionWalk
+#print axioms HFold.mh_upper
+#print axioms ThreeReps.staircase_prime
+#print axioms ThreeReps.staircase_explicit
+#print axioms Green27.Color.prime_lower_explicit
+#print axioms Green27.M4.Trail.staircase_limit
+#print axioms Green27.M4.Trail.four_limit
+#print axioms Green27.M4.Trail.staircase_bounds
+#print axioms Green27.M4.Trail.four_bounds
+#print axioms Green27.Coincidence.group_staircase
+#print axioms Green27.Coincidence.group_pair_lower
+#print axioms Green27.Coincidence.Pattern.pair_order
+#print axioms HFold.mh_lower
+#print axioms HFold.mh_lower_two
+#print axioms HFold.mh_prime
+#print axioms HFold.capped_log
+#print axioms HFold.capped_lower
+#print axioms HFold.restricted_lower
+#print axioms HFold.multiset_group_lower
+#print axioms Green27.Walk.exact_moves
+#print axioms Green27.Walk.exact_cover
+#print axioms Green27.Walk.matching_dimension
+#print axioms Green27.Walk.popular_linear_dimension
+#print axioms Green27.Walk.popular_difference_dimension
+#print axioms Green27.Walk.popular_double_dimension
+#print axioms Green27.pairGrowth
+#print axioms Green27.group_order
+#print axioms Green27.prime_order
+#print axioms Green27.green_27
+#print axioms Green27.M4.four_prime
+#print axioms Green27.M4.four_lower
+#print axioms Green27.M4.many_lower
+#print axioms Green27.M4.green_27_four
+#print axioms Green27.distinctInputs_lower
+#print axioms Green27.distinctInputs_order
 
 /- Definitional check of the entire claim, without the project vocabulary. -/
 example : ∃ c : ℝ, 0 < c ∧ ∀ p : ℕ, p.Prime → ∀ A : Finset (ZMod p), A.Nonempty →

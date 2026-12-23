@@ -48,7 +48,47 @@ Spot.Blueprint.problem27_by_paths : Spot.Blueprint.Problem27
 'Green27.Color.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Green27.Color.prime_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Spot.Blueprint.problem27_by_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
-Root Green27.Color.prime_lower uses 642 local declarations from 37 modules
+'Spot.Blueprint.problem27_by_paths_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeReps.staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Walk.pays_of_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Walk.pays_iff_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Walk.simultaneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Walk.collisionWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HFold.mh_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeReps.staircase_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ThreeReps.staircase_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Color.prime_lower_explicit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.M4.Trail.staircase_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.M4.Trail.four_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.M4.Trail.staircase_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.M4.Trail.four_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Coincidence.group_staircase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Coincidence.group_pair_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Coincidence.Pattern.pair_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HFold.mh_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HFold.mh_lower_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HFold.mh_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HFold.capped_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HFold.capped_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HFold.restricted_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HFold.multiset_group_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Walk.exact_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Walk.exact_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Walk.matching_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Walk.popular_linear_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Walk.popular_difference_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Walk.popular_double_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.pairGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.group_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.prime_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.green_27' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.M4.four_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.M4.four_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.M4.many_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.M4.green_27_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.distinctInputs_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.distinctInputs_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Root Green27.Color.prime_lower uses 658 local declarations from 37 modules
 module Green27.Color.prime_lower SpotProgram.BuildLayout
 module Green27.Color.prime_lower SpotProgram.CappedSum
 module Green27.Color.prime_lower SpotProgram.Cheap
@@ -87,7 +127,7 @@ module Green27.Color.prime_lower SpotProgram.Slices
 module Green27.Color.prime_lower SpotProgram.SmallCost
 module Green27.Color.prime_lower SpotProgram.SumCounts
 Statement dependencies of Green27.Color.prime_lower = []
-Root Spot.Blueprint.problem27_by_paths uses 652 local declarations from 39 modules
+Root Spot.Blueprint.problem27_by_paths uses 668 local declarations from 39 modules
 module Spot.Blueprint.problem27_by_paths SpotProgram.BuildLayout
 module Spot.Blueprint.problem27_by_paths SpotProgram.CappedSum
 module Spot.Blueprint.problem27_by_paths SpotProgram.Cheap

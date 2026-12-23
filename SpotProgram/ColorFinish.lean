@@ -10,7 +10,7 @@ open Finset Green27
 
 /-- The prime minimum exists already by using the whole group. This keeps
 the lower-bound proof independent of the upper-bound construction. -/
-private theorem prime_minimum (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
+theorem prime_minimum (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
     ∃ A : Finset (ZMod p), A.card = m p ∧ 2 ≤ m p ∧ NoUniqueSums A := by
   have : Fact p.Prime := ⟨hp⟩
   have hc : (univ : Finset (ZMod p)).card = p := by rw [card_univ,ZMod.card]
@@ -27,10 +27,12 @@ private theorem prime_minimum (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
   exact ⟨c,mem_univ _,a+b-c,mem_univ _,by abel,
     fun e => e.elim (fun he => h.1 he.1.symm) (fun he => h.2 he.2.symm)⟩
 
-theorem Spot.Blueprint.problem27_by_paths : Spot.Blueprint.Problem27 := by
-  obtain ⟨c,hc,h⟩ := Green27.Color.prime_lower
-  refine ⟨c,hc,fun p hp hp3 => ?_⟩
+theorem Spot.Blueprint.problem27_by_paths_explicit (p : ℕ) (hp : p.Prime) (hp3 : 3 ≤ p) :
+    Green27.Color.primeLowerConstant * (Real.log p)^2 ≤ m p := by
   obtain ⟨A,ha,hm,hu⟩ := prime_minimum p hp hp3
   rw [← ha]
-  exact h p hp A (card_pos.mp (by omega)) hu
+  exact Green27.Color.prime_lower_explicit p hp A (card_pos.mp (by omega)) hu
 
+theorem Spot.Blueprint.problem27_by_paths : Spot.Blueprint.Problem27 :=
+  ⟨Green27.Color.primeLowerConstant, Green27.Color.primeLowerConstant_pos,
+    Spot.Blueprint.problem27_by_paths_explicit⟩

@@ -1,21 +1,25 @@
-NUMERICAL Green27.Color.prime_lower uses 642 local declarations in 37 modules with 5423 physical lines
-NUMERICAL 0 modules with 0 lines include or depend on the statement interface
-NUMERICAL Spot.Blueprint.problem27_by_paths uses 652 local declarations in 39 modules with 5491 physical lines
-NUMERICAL 2 modules with 68 lines include or depend on the statement interface SpotProgram.ColorFinish SpotProgram.Statement
-PROVED  Every proof import resolves to Mathlib or a listed local module.
-PROVED  The import and audited declaration module sets agree for both proof roots.
-PROVED  Both roots have exactly the axioms propext, Classical.choice and Quot.sound.
-NUMERICAL NEWPROOF.md has 148 lines and 3131 whitespace-separated tokens
-NUMERICAL PROOF.md has 199 lines and 2956 whitespace-separated tokens
-PROVED  No forbidden proof commands found in the 41 Lean sources.
-NUMERICAL 119 reference sources
-NUMERICAL 0 modules with 0 physical lines have a reference path
-NUMERICAL 0 modules with 0 physical lines include or import any such file, transitively
-NUMERICAL The three original definitions match verbatim in 6 lines
-NUMERICAL 3-line overlap  SpotProgram.Statement 13-16   Green27/Basic.lean 8-12
-NUMERICAL 3-line overlap  SpotProgram.Statement 15-17   Green27/Basic.lean 11-13
-NUMERICAL 3-line overlap  SpotProgram.Statement 19-22   Green27/Extremal.lean 17-20
-NUMERICAL 0 modules outside Statement with any normalized three-line match
-PROVED  The problem statement matches the starting Blueprint verbatim.
-NUMERICAL 16 new paths, 23 retained paths
-NUMERICAL Unchanged after normalization SpotProgram.ColorBatch SpotProgram.ColorLists SpotProgram.ColorPath
+146 Lean sources reachable from the Lake targets and audit. Mathlib is the only direct package requirement.
+Axiom transcript covers 62 requested declarations with only standard axioms.
+Checked 119 reference Lean sources. No shared library module paths.
+The three shared statement definitions match character for character.
+3-line overlap SpotProgram.Statement 13-16 with Green27/Basic.lean 8-12
+3-line overlap SpotProgram.Statement 15-17 with Green27/Basic.lean 11-13
+3-line overlap SpotProgram.Statement 19-22 with Green27/Extremal.lean 17-20
+3-line overlap CollisionWalk.Flow 22-25 with Green27/Walk.lean 39-43
+3-line overlap CollisionWalk.Sampling 167-169 with Green27/WalkSlots.lean 158-160
+3-line overlap CollisionWalk.Sampling 177-179 with Green27/WalkSlots.lean 167-169
+3-line overlap CollisionWalk.Order 50-52 with Green27/Main.lean 25-27
+3-line overlap CollisionWalk.Order 51-53 with Green27/Main.lean 26-28
+3-line overlap CollisionWalk.Order 52-54 with Green27/Main.lean 27-29
+3-line overlap CollisionWalk.Order 84-87 with Green27/Order.lean 12-15
+3-line overlap ThreeReps.Staircase 48-50 with Green27/EliminationBounds.lean 245-247
+3-line overlap Staircase.TrailCover 131-133 with Green27/EntropyObservation.lean 134-136
+3-line overlap Staircase.TrailCover 131-133 with NUSLean/Compression.lean 852-854
+3-line overlap Staircase.TrailCover 357-359 with Green27/Bridge.lean 19-21
+3-line overlap Staircase.TrailRegular 97-99 with Green27/Bridge.lean 19-21
+3-line overlap Staircase.PartitionStaircase 11-13 with Green27/Reduction.lean 33-35
+3-line overlap Staircase.M4Digits 15-17 with Green27/EntropySumset.lean 30-32
+3-line overlap Staircase.TrailToSquare 43-45 with Green27/EntropyTable.lean 23-25
+3-line overlap Staircase.GroupExits 48-50 with Green27/Rectangle.lean 58-60
+3-line overlap HFold.Bound 338-340 with Green27/CanonicalCounts.lean 99-101
+20 normalized three-line matches, including statement text and short Lean idioms.
