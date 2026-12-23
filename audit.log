@@ -88,6 +88,115 @@ Spot.Blueprint.problem27_by_paths : Spot.Blueprint.Problem27
 'Green27.M4.green_27_four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Green27.distinctInputs_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Green27.distinctInputs_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+Green27.Coincidence.coincidence_law : ∀ (h k : ℕ),
+  if k ≤ 1 then
+    Green27.Coincidence.exponent h k = 0 ∧
+      ∀ (G : Type) [inst : AddCommGroup G] [inst_1 : DecidableEq G], IsLeast (Green27.Coincidence.quotaSizes G h k) 1
+  else
+    if h ≤ 1 then
+      ∀ (G : Type) [inst : AddCommGroup G] [inst_1 : DecidableEq G], Green27.Coincidence.quotaSizes G h k = ∅
+    else
+      IsLeast {d | 0 < d ∧ k * d.factorial ^ h * h.factorial ≤ (d * h).factorial} (Green27.Coincidence.exponent h k) ∧
+        ∃ K,
+          0 < K ∧
+            ∀ (ε : ℝ),
+              0 < ε →
+                ε < ↑(Green27.Coincidence.exponent h k) →
+                  ∀ᶠ (P : ℕ) in Filter.atTop,
+                    ∀ (G : Type) [inst : AddCommGroup G] [Finite G] [inst_2 : DecidableEq G],
+                      1 < Nat.card G →
+                        P = (Nat.card G).minFac →
+                          (Green27.Coincidence.quotaSizes G h k).Nonempty ∧
+                            Real.log ↑P ^ (↑(Green27.Coincidence.exponent h k) - ε) ≤
+                                ↑(sInf (Green27.Coincidence.quotaSizes G h k)) ∧
+                              ↑(sInf (Green27.Coincidence.quotaSizes G h k)) ≤
+                                K * Real.log ↑P ^ Green27.Coincidence.exponent h k
+@Green27.Coincidence.many_lower : ∀ {h k : ℕ},
+  2 ≤ h →
+    2 ≤ k →
+      ∀ {ε : ℝ},
+        0 < ε →
+          ε < ↑(Green27.Coincidence.exponent h k) →
+            ∀ᶠ (P : ℕ) in Filter.atTop,
+              ∀ (G : Type) [inst : AddCommGroup G] [Finite G] [inst_2 : DecidableEq G],
+                P = (Nat.card G).minFac →
+                  ∀ (A : Finset G),
+                    A.Nonempty →
+                      Green27.Coincidence.Uniform A h k →
+                        Real.log ↑P ^ (↑(Green27.Coincidence.exponent h k) - ε) ≤ ↑A.card
+Green27.Coincidence.triple_degree : Green27.Coincidence.exponent 3 16 = 3
+Green27.Coincidence.triple_sixteen : ∃ K,
+  0 < K ∧
+    ∀ (ε : ℝ),
+      0 < ε →
+        ε < 3 →
+          ∀ᶠ (P : ℕ) in Filter.atTop,
+            ∀ (G : Type) [inst : AddCommGroup G] [Finite G] [inst_2 : DecidableEq G],
+              1 < Nat.card G →
+                P = (Nat.card G).minFac →
+                  (∀ (A : Finset G),
+                      A.Nonempty → Green27.Coincidence.Uniform A 3 16 → Real.log ↑P ^ (3 - ε) ≤ ↑A.card) ∧
+                    ∃ A,
+                      A.Nonempty ∧
+                        Green27.Coincidence.Uniform A 3 16 ∧
+                          Green27.Coincidence.Profile 3 3 0 A ∧ ↑A.card ≤ K * Real.log ↑P ^ 3
+Spot.Inverse.no_dichotomy : ∀ (q : ℕ),
+  ∃ P,
+    ∀ p ≥ P,
+      Nat.Prime p →
+        ∃ A,
+          0 ∈ A ∧
+            Green27.NoUniqueSums A ∧
+              A.card ≤ 266 * Nat.log 2 p ^ 2 ∧
+                ∀ (J : Finset ℕ) (t : ℕ → ZMod p) (C : ℕ → Finset (ZMod p)),
+                  (J.card ≤ q → Spot.Inverse.translates J t C ⊆ A → q * (Spot.Inverse.translates J t C).card < A.card) ∧
+                    (∑ i ∈ J, (C i).card ≤ q * Nat.log 2 p → ¬A ⊆ Spot.Inverse.translates J t C)
+@Spot.Inverse.unions : ∀ {p : ℕ},
+  Nat.Prime p →
+    128 ^ 13 ≤ Nat.log 2 p →
+      ∃ m,
+        128 ≤ m ∧
+          m ^ 13 ≤ Nat.log 2 p ∧
+            Nat.log 2 p + 1 ≤ 2 * m ^ 13 ∧
+              ∃ A,
+                0 ∈ A ∧
+                  Green27.NoUniqueSums A ∧
+                    A.card ≤ 266 * Nat.log 2 p ^ 2 ∧
+                      ∀ (J : Finset ℕ) (t : ℕ → ZMod p) (C : ℕ → Finset (ZMod p)),
+                        (Spot.Inverse.translates J t C ⊆ A →
+                            (Spot.Inverse.translates J t C).card ≤ J.card * (16250 * m ^ 24)) ∧
+                          (2 * ∑ i ∈ J, (C i).card ≤ m ^ 14 → m ^ 24 < 64 * (A \ Spot.Inverse.translates J t C).card)
+@Spot.Blueprint.Joint.rank'_of_progressions : ∀ {p : ℕ} [inst : Fact (Nat.Prime p)] {A : Finset (ZMod p)}
+  {s T L a b m D : ℕ},
+  A.Nonempty →
+    Green27.NoUniqueSums A →
+      0 < D →
+        0 < L →
+          0 < m →
+            0 < T →
+              0 < s →
+                s < p →
+                  (2 * (s + 2) + 1) ^ ((s + 1) * L) < p →
+                    (∀ B ⊆ A,
+                        B.card ≤ (s + 1) * T * L →
+                          ∃ G ⊆ A,
+                            G.card ≤ a ∧
+                              ∃ H,
+                                D ≤ H.card ∧
+                                  (∀ y ∈ H, Spot.Blueprint.Determines A G b y) ∧
+                                    ∃ F ⊆ Spot.Blueprint.smallCells A (B - B) (s + 1),
+                                      (∀ J ∈ F, J ⊆ H) ∧
+                                        (∀ J ∈ F, ∃ d, Spot.Blueprint.Gaps.End J s d) ∧
+                                          3 * (L * s) * D + A.card / T + m < F.card) →
+                      have g := Spot.Blueprint.Joint.cost A.card (a + 2 * (s + 4 * s * (s * s)) * (A.card / D)) D L m;
+                      ∃ S ⊆ A, ¬Spot.Rectifiable S ∧ S.card ≤ g + (4 * g + 2) * (10 * (4 + b + 2) + 3)
+'Green27.Coincidence.coincidence_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Coincidence.many_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Coincidence.triple_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Coincidence.triple_sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spot.Inverse.no_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spot.Inverse.unions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spot.Blueprint.Joint.rank'_of_progressions' depends on axioms: [propext, Classical.choice, Quot.sound]
 Root Green27.Color.prime_lower uses 658 local declarations from 37 modules
 module Green27.Color.prime_lower SpotProgram.BuildLayout
 module Green27.Color.prime_lower SpotProgram.CappedSum

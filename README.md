@@ -49,6 +49,10 @@ Write M_k(p) for the least size of a nonempty A ⊆ Z/pZ in which every attained
 | `Green27.Walk.popular_difference_dimension` and relatives | Dimension bounds for sets with popular differences and for a+2b patterns. |
 | `Green27.distinctInputs_order` | Sums with distinct inputs in groups of odd order: the minimum is Θ((log P)²). |
 | `Spot.Blueprint.problem27_by_paths_explicit` | An explicit constant c in m(p) ≥ c(log p)². It is valid but astronomically small. |
+| [`Green27.Coincidence.coincidence_law`, `many_lower`](Staircase/ManyLaw.lean) | For h,k ≥ 2, the minimum size with k unordered representations of every attained h-fold sum is (log P)^{d+o(1)}, where d is the least positive integer with k(d!)^h h! ≤ (dh)!. The law also covers h ≤ 1 and k ≤ 1. |
+| [`Green27.Coincidence.triple_degree`, `triple_sixteen`](Staircase/ManyLaw.lean) | Sixteen unordered representations of each attained triple sum give exponent 3. The upper witness also has at least sixteen representations by distinct inputs. |
+| [`Spot.Inverse.no_dichotomy`, `unions`](SpotProgram/Inverse.lean) | For every fixed positive q and all sufficiently large primes, some no-unique-sum set of size O((log p)²) has neither a contained union of at most q translated self-sums capturing a 1/q fraction, nor any union cover with total base size at most q⌊log₂ p⌋. The finite bound quantifies over all families simultaneously. |
+| [`Spot.Blueprint.Joint.rank'_of_progressions`](SpotProgram/Progressions.lean) | A finite criterion for a small non-rectifiable subset of a no-unique-sum set when enough components lie in short arithmetic progressions. Each component may have its own step and gaps. |
 
 We know of no prior result giving the exact exponents h(k) for k ≥ 4, but we have not completed a thorough literature check. Corrections are welcome. Earlier bounds for M_k are due to Łuczak and Schoen (2008). The ternary construction in `HFold.mh_upper` follows Li's upper-bound construction.
 

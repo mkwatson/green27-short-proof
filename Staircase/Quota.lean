@@ -49,4 +49,12 @@ theorem common_upper (d H R : ℕ) (hd : 0 < d) :
     _ = _ := mul_pow _ _ _
 
 
+lemma sum_mem_letters {s : Multiset G} (sub : ∀ x ∈ s, x ∈ A) :
+    s.sum ∈ s.card • A := by
+  induction s using Multiset.induction_on with
+  | empty => simp
+  | cons x s ih =>
+    rw [Multiset.card_cons,succ_nsmul,Multiset.sum_cons,add_comm x s.sum]
+    exact add_mem_add (ih (fun y hy => sub y (by simp [hy]))) (sub x (by simp))
+
 end Green27.Coincidence

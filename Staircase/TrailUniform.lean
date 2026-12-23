@@ -137,9 +137,12 @@ private lemma uniform_gain_threshold (hr : 0 < R.card) (hR : R.card ≤ n) {δ :
 
 /-- PROVED. One counterexample table excludes every uniform-link test
 in the specified finite range. -/
-theorem bad_uniform_links {k : ℕ} {δ : ℝ} (hk : 2 ≤ k) (hα : 0 < α) (hδ : 0 < δ)
-    (h : ¬ SparseTable k α δ) (B : ℕ) :
-    ∃ T : GroupTable k, B ≤ T.R.card ∧ ∀ r c₀, r ≤ B → c₀ ≤ B →
+theorem bad_tests {k : ℕ} {law extra : TableLaw}
+    (reduce : ∀ G [AddCommGroup G] [DecidableEq G] (n : ℕ) (R E : Finset G),
+      law G n R E → Classes k R E (n^4) ∧ extra G n R E ∧ ∀ x ∈ R, ∃ y ∈ R, x ≠ y)
+    {δ : ℝ} (hα : 0 < α) (hδ : 0 < δ)
+    (h : ¬ SparseFor law α δ) (B : ℕ) :
+    ∃ T : GroupTable k, extra T.G T.n T.R T.E ∧ B ≤ T.R.card ∧ ∀ r c₀, r ≤ B → c₀ ≤ B →
       ((UniformLinkedLabels T.R T.E T.n r c₀ α).card : ℝ) < (T.R.card : ℝ)^(1-δ) := by
   classical
   by_contra hbad
@@ -149,7 +152,8 @@ theorem bad_uniform_links {k : ℕ} {δ : ℝ} (hk : 2 ≤ k) (hα : 0 < α) (h�
   have hC : 0 < C := by dsimp only [C]; positivity
   apply h
   refine ⟨c, C, 1, hC, zero_lt_one, le_rfl, ?_⟩
-  intro G gg dg n hn R E hr hR hzero hE hcl
+  intro G gg dg n hn R E hr hR hzero hE hrow
+  obtain ⟨hcl,hmore,hpart⟩ := reduce G n R E hrow
   have hn2 : 2 ≤ n := by omega
   have hn0 : (0 : ℝ) < n := Nat.cast_pos.mpr (by omega)
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)
@@ -161,7 +165,7 @@ theorem bad_uniform_links {k : ℕ} {δ : ℝ} (hk : 2 ≤ k) (hα : 0 < α) (h�
     · apply mul_le_of_le_one_left (Nat.cast_nonneg _)
       exact (div_le_iff₀ (by positivity)).mpr (by simpa using Real.one_le_rpow hn1 hδ.le)
     · intro x hx
-      obtain ⟨y, hy, hxy⟩ := hcl.partner hk x hx
+      obtain ⟨y, hy, hxy⟩ := hpart x hx
       exact ⟨y, hy, hxy, sub_mem_sub hx hy⟩
     · intro x hx
       exact mem_add.mpr ⟨x,hx,0,zero_ball ..,add_zero _⟩
@@ -179,7 +183,7 @@ theorem bad_uniform_links {k : ℕ} {δ : ℝ} (hk : 2 ≤ k) (hα : 0 < α) (h�
       (R.card : ℝ)^(1-δ) ≤ ((UniformLinkedLabels R E n r c₀ α).card : ℝ) := by
     by_contra! hnolink
     have hB : B ≤ R.card := by omega
-    exact hbad ⟨⟨G,n,hn,R,E,hr,hR,hzero,hE,hcl⟩, hB, hnolink⟩
+    exact hbad ⟨⟨G,n,hn,R,E,hr,hR,hzero,hE,hcl⟩, hmore, hB, hnolink⟩
   obtain ⟨r, c₀, hrB, hcB, hlinked⟩ := hex
   obtain ⟨D, X, Z, hd, hx, hX, htouch, hcov, hlog⟩ :=
     uniform_linked_cover (R := R) (E := E) (r := r) (c₀ := c₀) hn2 hR hr hα.le
@@ -194,6 +198,16 @@ theorem bad_uniform_links {k : ℕ} {δ : ℝ} (hk : 2 ≤ k) (hα : 0 < α) (h�
   · exact hlog.trans (mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right hcost (by positivity)) (sq_nonneg _))
 
+/-- Retain the original pair statement for applications with no extra data. -/
+theorem bad_uniform_links {k : ℕ} {δ : ℝ} (hk : 2 ≤ k) (hα : 0 < α) (hδ : 0 < δ)
+    (h : ¬ SparseTable k α δ) (B : ℕ) :
+    ∃ T : GroupTable k, B ≤ T.R.card ∧ ∀ r c₀, r ≤ B → c₀ ≤ B →
+      ((UniformLinkedLabels T.R T.E T.n r c₀ α).card : ℝ) < (T.R.card : ℝ)^(1-δ) := by
+  obtain ⟨T,_,size,few⟩ := bad_tests (k := k) (extra := fun _ _ _ _ _ _ => True)
+    (law := fun _ _ _ n R E => Classes k R E (n^4))
+    (fun _ _ _ _ _ _ hc => ⟨hc,trivial,hc.partner hk⟩) hα hδ h B
+  exact ⟨T,size,few⟩
+
 structure World (k : ℕ) (α δ : ℝ) where
   s : Scale
   T : ℕ → GroupTable k
@@ -202,20 +216,30 @@ structure World (k : ℕ) (α δ : ℝ) where
     ((UniformLinkedLabels (T i).R (T i).E (T i).n r c α).card : ℝ) < (s.m i : ℝ)^(1-δ)
 
 /-- PROVED. The counterexamples form a growing world with few uniform links. -/
-theorem bad_world {k : ℕ} {δ : ℝ} (hk : 2 ≤ k) (hα : 0 < α) (hδ : 0 < δ)
-    (h : ¬ SparseTable k α δ) : Nonempty (World k α δ) := by
-  choose T hsize hfew using bad_uniform_links hk hα hδ h
+theorem bad_world_for {k : ℕ} {law extra : TableLaw}
+    (reduce : ∀ G [AddCommGroup G] [DecidableEq G] (n : ℕ) (R E : Finset G),
+      law G n R E → Classes k R E (n^4) ∧ extra G n R E ∧ ∀ x ∈ R, ∃ y ∈ R, x ≠ y)
+    {δ : ℝ} (hα : 0 < α) (hδ : 0 < δ) (h : ¬ SparseFor law α δ) :
+    ∃ B : World k α δ, ∀ i, extra (B.T i).G (B.T i).n (B.T i).R (B.T i).E := by
+  choose T more hsize hfew using bad_tests reduce hα hδ h
   let m (i : ℕ) := (T (i+2)).R.card
   have hlarge (i : ℕ) : 2 ≤ m i := (by omega : 2 ≤ i+2).trans (hsize (i+2))
   have hgrows : Tendsto m atTop atTop := tendsto_atTop.mpr fun N =>
     eventually_atTop.mpr ⟨N, fun i hi => hi.trans ((by omega : i ≤ i+2).trans (hsize (i+2)))⟩
   let s := Scale.ofGrowth m hlarge hgrows
-  refine ⟨⟨s, fun i => T (i+2), fun _ => rfl, ?_⟩⟩
+  refine ⟨⟨s, fun i => T (i+2), fun _ => rfl, ?_⟩, fun i => more (i+2)⟩
   intro r c
   apply Eventually.filter_mono s.free
   refine eventually_atTop.mpr ⟨max r c, fun i hi => hfew (i+2) r c ?_ ?_⟩
   · exact (le_max_left _ _).trans (hi.trans (by omega))
   · exact (le_max_right _ _).trans (hi.trans (by omega))
+
+theorem bad_world {k : ℕ} {δ : ℝ} (hk : 2 ≤ k) (hα : 0 < α) (hδ : 0 < δ)
+    (h : ¬ SparseTable k α δ) : Nonempty (World k α δ) := by
+  obtain ⟨B,_⟩ := bad_world_for (k := k) (extra := fun _ _ _ _ _ _ => True)
+    (law := fun _ _ _ n R E => Classes k R E (n^4))
+    (fun _ _ _ _ _ _ hc => ⟨hc,trivial,hc.partner hk⟩) hα hδ h
+  exact ⟨B⟩
 
 end
 end Green27.M4.Trail

@@ -64,38 +64,42 @@ private lemma minFac_small {G : Type} [AddCommGroup G] [Finite G] [DecidableEq G
 
 /-- The local hypothesis for a uniform bound when the proportion of
 representatives merged at a step may decrease with the original size. -/
-def SparseTable (k : ℕ) (α δ : ℝ) : Prop :=
+abbrev TableLaw := ∀ (G : Type) [AddCommGroup G] [DecidableEq G], ℕ → Finset G → Finset G → Prop
+
+def SparseFor (law : TableLaw) (α δ : ℝ) : Prop :=
   ∃ (c : ℕ) (C η : ℝ), 0 < C ∧ 0 < η ∧ η ≤ 1 ∧
     ∀ (G : Type) [AddCommGroup G] [DecidableEq G] (n : ℕ), 4 ≤ n →
       ∀ R E : Finset G, 0 < R.card → R.card ≤ n → 0 ∈ E → E.card ≤ n →
-      Classes k R E (n^4) →
+      law G n R E →
       ∃ D X Z : Finset G, D ⊆ R-R ∧ X ⊆ R ∧
         η / (n : ℝ)^δ * R.card ≤ X.card ∧
         (∀ x ∈ X, ∃ y ∈ R, x ≠ y ∧ x-y ∈ D) ∧
         ball (n^4) D ⊆ Z + ball (n^c) E ∧
         log Z.card ≤ C * (n : ℝ)^α * log (2*n)^2
 
+def SparseTable (k : ℕ) := SparseFor (fun _ _ _ n R E => Classes k R E (n^4))
+
 /-- PROVED. Sparse merging pays for the digit expansion and the number
 of iterations with two factors of the inverse gain. -/
-theorem group_of_sparse_table {k : ℕ} {α δ : ℝ} (hk : 2 ≤ k) (hα : 0 < α) (hδ : 0 < δ)
-    (ht : SparseTable k α δ) :
-    ∃ C' : ℝ, 0 < C' ∧ ∀ (G : Type) [AddCommGroup G] [DecidableEq G] [Finite G] (A : Finset G),
-      A.Nonempty → AtLeast k A →
-      log (Nat.card G).minFac ≤ C' * ((A.card : ℝ)^(α+2*δ) * log (2*A.card)^5) := by
+theorem iterate_sparse {law : TableLaw} {α δ : ℝ} (hα : 0 < α) (hδ : 0 < δ)
+    (ht : SparseFor law α δ) :
+    ∃ C' : ℝ, 0 < C' ∧ ∀ (G : Type) [AddCommGroup G] [DecidableEq G] (A : Finset G),
+      A.Nonempty → 4 ≤ A.card → ∀ x : ℝ,
+      (∀ B : Parts A, 32 * (B.H 16 + 1) * log (2*A.card) < x → law G A.card B.R B.E) →
+      x ≤ C' * ((A.card : ℝ)^(α+2*δ) * log (2*A.card)^5) := by
   obtain ⟨c, C, η, hC, hη, hη1, step⟩ := ht
   let K0 : ℝ := 2 * ((c : ℝ)+3) / η
   have hK0 : 0 < K0 := by dsimp only [K0]; positivity
   let D : ℝ := (K0+19)^2 * C
   have hD : 0 < D := by dsimp only [D]; positivity
   refine ⟨32*(D+4), by positivity, ?_⟩
-  intro G _ _ _ A ha hA
+  intro G _ _ A ha hn x localLaw
   let n := A.card
   let L : ℝ := log (2*n)
   let budget : ℝ := (n : ℝ)^(α+2*δ) * L^4
-  let p := (Nat.card G).minFac
-  change log p ≤ 32*(D+4) * ((n:ℝ)^(α+2*δ)*L^5)
+  change x ≤ 32*(D+4) * ((n:ℝ)^(α+2*δ)*L^5)
   rw [show 32*(D+4) * ((n:ℝ)^(α+2*δ)*L^5) = 32*((D+4)*budget)*L by unfold budget; ring]
-  have hn2 : 2 ≤ n := hA.two_le hk ha
+  have hn2 : 2 ≤ n := by unfold n; omega
   have hn0 : (0 : ℝ) < n := Nat.cast_pos.mpr (by omega)
   have hn1 : (1 : ℝ) ≤ n := by exact_mod_cast (show 1 ≤ n by omega)
   have hL1 : 1 ≤ L := log_two_mul hn2
@@ -103,18 +107,6 @@ theorem group_of_sparse_table {k : ℕ} {α δ : ℝ} (hk : 2 ≤ k) (hα : 0 < 
   have hbudget : 1 ≤ budget := one_le_mul_of_one_le_of_one_le
     (Real.one_le_rpow hn1 (by positivity)) (one_le_pow₀ hL1)
   by_contra! hbig
-  have hn : 4 ≤ n := by
-    have hlarge : (4 : ℝ) ≤ (D+4) * budget :=
-      (by linarith : (4 : ℝ) ≤ D+4).trans (le_mul_of_one_le_right (by positivity) hbudget)
-    have lt : (D+4)*budget ≤ 32*((D+4)*budget)*L :=
-      (le_mul_of_one_le_left (by positivity) (by norm_num : (1:ℝ) ≤ 32)).trans
-        (le_mul_of_one_le_right (by positivity) hL1)
-    by_contra! small
-    have hpA := minFac_small ha (hA.noUnique hk) small
-    have twelve : 12 ≤ 32*((D+4)*budget)*L := calc
-      12 ≤ 32*((D+4)*budget) := by linarith
-      _ ≤ _ := le_mul_of_one_le_right (by positivity) hL1
-    exact (hbig.trans_le hpA).not_ge twelve
   let U : ℝ := (n : ℝ)^δ
   have hU1 : 1 ≤ U := Real.one_le_rpow hn1 hδ.le
   have hU : 0 < U := zero_lt_one.trans_le hU1
@@ -171,11 +163,11 @@ theorem group_of_sparse_table {k : ℕ} {α δ : ℝ} (hk : 2 ≤ k) (hα : 0 < 
     have hm := B.H_mono hn (show 16 ≤ scale K B.R.card by unfold scale; omega)
     have hp0 := mul_nonneg hP.le (Nat.cast_nonneg (scale K B.R.card))
     linarith only [hm, hp0, hB, htotal]
-  have hmid : 32*(B.H 16 + 1)*L < log p := by
+  have hmid : 32*(B.H 16 + 1)*L < x := by
     apply lt_of_le_of_lt _ hbig
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (by nlinarith) (by norm_num)) hL.le
   obtain ⟨D', X, Z, hd, hx, hsize, htouch, hcov, hlog⟩ :=
-    step G n hn B.R B.E hpos hR B.zero B.size (B.classes hA hn hmid)
+    step G n hn B.R B.E hpos hR B.zero B.size (localLaw B hmid)
   obtain ⟨V, hv, hcard, hdom⟩ := dominate hx htouch
   obtain ⟨B', hr, he⟩ := new_parts B ha hv hdom
   have hdec : (B'.R.card : ℝ) ≤ q * B.R.card := by
@@ -210,6 +202,28 @@ theorem group_of_sparse_table {k : ℕ} {α δ : ℝ} (hk : 2 ≤ k) (hα : 0 < 
   rw [mul_add, mul_one] at hspend
   change B'.H a + P * (a : ℝ) ≤ P * (scale K n : ℝ)
   linarith only [hB, hmono, hstep, hpay, hspend]
+
+theorem group_of_sparse_table {k : ℕ} {α δ : ℝ} (hk : 2 ≤ k) (hα : 0 < α) (hδ : 0 < δ)
+    (ht : SparseTable k α δ) :
+    ∃ C' : ℝ, 0 < C' ∧ ∀ (G : Type) [AddCommGroup G] [DecidableEq G] [Finite G] (A : Finset G),
+      A.Nonempty → AtLeast k A →
+      log (Nat.card G).minFac ≤ C' * ((A.card : ℝ)^(α+2*δ) * log (2*A.card)^5) := by
+  obtain ⟨C, hC, step⟩ := iterate_sparse hα hδ ht
+  refine ⟨C + 12, by positivity, ?_⟩
+  intro G _ _ _ A ha hA
+  have hcard := hA.two_le hk ha
+  have hlog := log_two_mul hcard
+  by_cases hn : 4 ≤ A.card
+  · exact (step G A ha hn _ (fun B => B.classes hA hn)).trans
+      (mul_le_mul_of_nonneg_right (by linarith)
+        (mul_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _) (pow_nonneg (zero_le_one.trans hlog) _)))
+  have hsmall := minFac_small ha (hA.noUnique hk) (by omega)
+  have hbase : (1 : ℝ) ≤ A.card := by exact_mod_cast (show 1 ≤ A.card by omega)
+  have hone : (1 : ℝ) ≤ (A.card : ℝ)^(α+2*δ) * log (2*A.card)^5 :=
+    one_le_mul_of_one_le_of_one_le (Real.one_le_rpow hbase (by positivity))
+      (one_le_pow₀ (log_two_mul hcard))
+  exact hsmall.trans ((show (12 : ℝ) ≤ C + 12 by linarith).trans
+    (le_mul_of_one_le_right (by positivity) hone))
 
 end
 end Green27.M4.Trail

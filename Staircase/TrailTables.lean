@@ -106,7 +106,7 @@ private theorem rotate {α : Type*} [Finite α] {k : ℕ} [NeZero k]
     exact Fin.ext (congrArg (@Fin.val n) ((ZMod.finEquiv n).injective
       (add_left_cancel (u.symm.injective he))))
 
-private theorem successors {α β : Type*} [Finite α] {k : ℕ} [NeZero k] (f : α → β)
+theorem successors {α β : Type*} [Finite α] {k : ℕ} [NeZero k] (f : α → β)
     (h : ∀ x : α, ∃ g : Fin k → α, Function.Injective g ∧ ∀ i, f (g i) = f x) :
     ∃ σ : Fin k → α ≃ α, (∀ x, σ 0 x = x) ∧
       (∀ x, Function.Injective (fun j => σ j x)) ∧ ∀ j x, f (σ j x) = f x := by

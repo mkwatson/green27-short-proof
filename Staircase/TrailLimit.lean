@@ -6,7 +6,7 @@ open Finset Filter Real
 
 namespace Green27.M4.Trail
 
-private lemma log_fifth_absorb {C γ : ℝ} (hC : 0 < C) (hγ : 0 < γ) :
+lemma log_fifth_absorb {C γ : ℝ} (hC : 0 < C) (hγ : 0 < γ) :
     ∀ᶠ n : ℕ in atTop, C * log (2*n)^5 ≤ (n : ℝ)^γ := by
   have hC' : 0 < 32*C := by positivity
   have h := (isLittleO_log_rpow_rpow_atTop ((5 : ℕ) : ℝ) hγ).bound (inv_pos.mpr hC')

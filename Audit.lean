@@ -77,6 +77,22 @@ import Staircase
 #print axioms Green27.distinctInputs_lower
 #print axioms Green27.distinctInputs_order
 
+#check @Green27.Coincidence.coincidence_law
+#check @Green27.Coincidence.many_lower
+#check @Green27.Coincidence.triple_degree
+#check @Green27.Coincidence.triple_sixteen
+#check @Spot.Inverse.no_dichotomy
+#check @Spot.Inverse.unions
+#check @Spot.Blueprint.Joint.rank'_of_progressions
+
+#print axioms Green27.Coincidence.coincidence_law
+#print axioms Green27.Coincidence.many_lower
+#print axioms Green27.Coincidence.triple_degree
+#print axioms Green27.Coincidence.triple_sixteen
+#print axioms Spot.Inverse.no_dichotomy
+#print axioms Spot.Inverse.unions
+#print axioms Spot.Blueprint.Joint.rank'_of_progressions
+
 /- Definitional check of the entire claim, without the project vocabulary. -/
 example : ∃ c : ℝ, 0 < c ∧ ∀ p : ℕ, p.Prime → ∀ A : Finset (ZMod p), A.Nonempty →
     (∀ a ∈ A, ∀ b ∈ A, ∃ x ∈ A, ∃ y ∈ A, a + b = x + y ∧

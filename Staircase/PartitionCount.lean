@@ -17,6 +17,75 @@ lemma blocks_pos {d : ℕ} (hd : 0 < d) (h : ℕ) : 0 < blocks d h := by
     rw [blocks, Nat.mul_succ]
     exact Nat.mul_pos (Nat.choose_pos (by omega)) ih
 
+/-- The recurrence gives the unlabeled block count, including h = 0. -/
+theorem blocks_factorial {d : ℕ} (hd : 0 < d) (h : ℕ) :
+    blocks d h * d.factorial^h * h.factorial = (d*h).factorial := by
+  induction h with
+  | zero => simp [blocks]
+  | succ h ih =>
+    have step := Nat.add_choose_mul_factorial_mul_factorial (d*h) (d-1)
+    rw [show d*h+(d-1) = d*(h+1)-1 by rw [Nat.mul_succ]; omega] at step
+    have fac (n : ℕ) (hn : 0 < n) : n.factorial = n * (n-1).factorial := by
+      obtain _|n := n
+      · omega
+      exact Nat.factorial_succ n
+    rw [blocks,pow_succ,Nat.factorial_succ]
+    calc
+      _ = d*(h+1) * ((d*(h+1)-1).choose (d-1) *
+          (blocks d h * d.factorial^h * h.factorial) * (d-1).factorial) := by
+        rw [fac d hd]
+        ring
+      _ = _ := by rw [ih,step,← fac _ (by positivity)]
+
+/-- Count partitions with any function of a block as its label. -/
+theorem partition_labels {ι β : Type} {d : ℕ} (label : Multiset ι → β)
+    (hd : 0 < d) (h : ℕ) (u : Multiset ι) :
+    ∃ F : Finset (Multiset β), F.card ≤ blocks d h ∧
+      ∀ T : Multiset (Multiset ι), T.card = h → (∀ t ∈ T, t.card = d) →
+        T.join = u → T.map label ∈ F := by
+  classical
+  induction h generalizing u with
+  | zero =>
+    refine ⟨{0},by simp [blocks],?_⟩
+    intro T ct _ _
+    simp [Multiset.card_eq_zero.mp ct]
+  | succ h ih =>
+    have size (T : Multiset (Multiset ι)) (ct : T.card = h+1)
+        (cd : ∀ t ∈ T, t.card = d) (j : T.join = u) : u.card = d*(h+1) := by
+      have e : T.map Multiset.card = T.map (fun _ => d) := Multiset.map_congr rfl cd
+      rw [← j,Multiset.card_join,e,Multiset.map_const',Multiset.sum_replicate,ct,
+        smul_eq_mul,Nat.mul_comm]
+    by_cases cu : u.card = d*(h+1)
+    case neg => exact ⟨∅,by simp,fun T ct cd j => (cu (size T ct cd j)).elim⟩
+    obtain ⟨a,ha⟩ := Multiset.card_pos_iff_exists_mem.mp
+      (show 0 < u.card by rw [cu]; positivity)
+    obtain ⟨s,rfl⟩ := Multiset.exists_cons_of_mem ha
+    choose F cf fill using ih
+    let J := (s.powersetCard (d-1)).toFinset
+    let term (r : Multiset ι) := (F (s-r)).image fun v => label (a ::ₘ r) ::ₘ v
+    refine ⟨J.biUnion term,?_,?_⟩
+    · have bound : J.card ≤ (d*(h+1)-1).choose (d-1) := by
+        rw [Multiset.card_cons] at cu
+        apply (Multiset.toFinset_card_le (s.powersetCard (d-1))).trans
+        rw [Multiset.card_powersetCard,show s.card = d*(h+1)-1 by omega]
+      calc
+        _ ≤ ∑ r ∈ J, (term r).card := card_biUnion_le
+        _ ≤ ∑ _r ∈ J, blocks d h := sum_le_sum fun r _ =>
+          card_image_le.trans (cf (s-r))
+        _ ≤ _ := by rw [sum_const,smul_eq_mul,blocks]; exact Nat.mul_le_mul_right _ bound
+    intro T ct cd j
+    obtain ⟨t,ht,hat⟩ := Multiset.mem_join.mp (show a ∈ T.join by rw [j]; simp)
+    obtain ⟨U,rfl⟩ := Multiset.exists_cons_of_mem ht
+    obtain ⟨r,rfl⟩ := Multiset.exists_cons_of_mem hat
+    have cr := cd _ (Multiset.mem_cons_self ..)
+    rw [Multiset.card_cons] at cr ct
+    rw [Multiset.join_cons,Multiset.cons_add,Multiset.cons_inj_right] at j
+    have hr : r ∈ J := Multiset.mem_toFinset.mpr (Multiset.mem_powersetCard.mpr
+      ⟨j ▸ Multiset.le_add_right _ _,by omega⟩)
+    have ju : U.join = s-r := Multiset.eq_sub_of_add_eq ((add_comm _ _).trans j)
+    exact mem_biUnion.mpr ⟨r,hr,mem_image.mpr ⟨_,fill _ U (by omega)
+      (fun x hx => cd x (Multiset.mem_cons_of_mem hx)) ju,(Multiset.map_cons ..).symm⟩⟩
+
 variable {G ι : Type} [AddCommGroup G] [DecidableEq G] [DecidableEq ι]
   {A B : Finset G} {t : G} {h d : ℕ}
 

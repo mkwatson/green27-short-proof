@@ -1,5 +1,5 @@
-146 Lean sources reachable from the Lake targets and audit. Mathlib is the only direct package requirement.
-Axiom transcript covers 62 requested declarations with only standard axioms.
+180 Lean sources reachable from the Lake targets and audit. Mathlib is the only direct package requirement.
+Axiom transcript covers 69 requested declarations with only standard axioms.
 Checked 119 reference Lean sources. No shared library module paths.
 The three shared statement definitions match character for character.
 3-line overlap SpotProgram.Statement 13-16 with Green27/Basic.lean 8-12
@@ -18,8 +18,10 @@ The three shared statement definitions match character for character.
 3-line overlap Staircase.TrailCover 357-359 with Green27/Bridge.lean 19-21
 3-line overlap Staircase.TrailRegular 97-99 with Green27/Bridge.lean 19-21
 3-line overlap Staircase.PartitionStaircase 11-13 with Green27/Reduction.lean 33-35
+3-line overlap Staircase.ManyPower 73-75 with Green27/EntropyTable.lean 23-25
+3-line overlap Staircase.ManyPower 153-155 with Green27/EntropyTable.lean 23-25
 3-line overlap Staircase.M4Digits 15-17 with Green27/EntropySumset.lean 30-32
 3-line overlap Staircase.TrailToSquare 43-45 with Green27/EntropyTable.lean 23-25
 3-line overlap Staircase.GroupExits 48-50 with Green27/Rectangle.lean 58-60
 3-line overlap HFold.Bound 338-340 with Green27/CanonicalCounts.lean 99-101
-20 normalized three-line matches, including statement text and short Lean idioms.
+22 normalized three-line matches, including statement text and short Lean idioms.

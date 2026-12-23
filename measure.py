@@ -62,7 +62,7 @@ for module, source in code.items():
 
 expected = {"propext", "Classical.choice", "Quot.sound"}
 audit = (HERE / "audit.log").read_text()
-axioms = re.findall(r"^'([^']+)' depends on axioms: \[([^\]]*)\]", audit, re.M)
+axioms = re.findall(r"^'(.+?)' depends on axioms: \[([^\]]*)\]", audit, re.M)
 commands = set(re.findall(r"^#print axioms (\S+)$", code["Audit"], re.M))
 assert commands <= {name for name, _ in axioms}, commands - {name for name, _ in axioms}
 for name, names in axioms:
