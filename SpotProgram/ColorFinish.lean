@@ -1,9 +1,5 @@
-module
-
-public import SpotProgram.PrimeLower
-public import SpotProgram.Statement
-
-@[expose] public section
+import SpotProgram.PrimeLower
+import SpotProgram.Statement
 
 /-! Passing the prime-field lower bound to the extremal formulation. -/
 open Finset Green27

@@ -1,10 +1,191 @@
 import Staircase.ManyFinish
+import Staircase.SparseIteration
 import Staircase.TrailLimit
 
-/-! The chart must see components in hA. A fixed increase in the
-radius exponent only costs a constant in the iteration. -/
-open Finset Filter Real Green27.Coincidence
+/-! All arities are governed by the same length. The size of the group
+enters only through the Pascal inequality at that length. -/
+open Finset Filter Real Green27.Coincidence Green27.Color
 open scoped Pointwise
+namespace Green27.M4.Trail.ManyFold
+noncomputable section
+variable {G : Type} [AddCommGroup G] [DecidableEq G] {A : Finset G} {h k : ℕ}
+
+/-- Until the critical length, every partition with cheap offsets
+passes the entire multiset quota to its representatives. -/
+private theorem inherit_rows [Finite G] [NeZero k] (ha : A.Nonempty)
+    (hh : 2 ≤ h) (hk : 2 ≤ k) (q : Uniform A h k) (hn : 4 ≤ A.card) (B : Parts A)
+    (cheap : B.H (h+(h+1)) + 1 < width G) :
+    law h k G A.card B.R B.E := by
+  have large : 4 * (h • A).card ≤ A.card^(h+1) := by
+    rw [pow_succ']
+    exact Nat.mul_le_mul hn card_nsmul_le
+  apply make_rows_of_no_ravel B q large (Nat.le_self_pow (by omega) _)
+  intro X hx Y hy r
+  let s := width G - 1
+  have hn0 : 0 ≤ B.H (h+(h+1)) := log_natCast_nonneg _
+  have hw : 1 < width G := by exact_mod_cast (show (1:ℝ) < width G by linarith)
+  have hs : 0 < s := by unfold s; omega
+  have hs' : (s:ℝ)+1 = width G := by exact_mod_cast (show s+1 = width G by unfold s; omega)
+  have upper : width G ≤ A.card^h := Nat.sInf_le (q.trivial_length ha hh hk)
+  have fit : s • (X ∪ Y) ⊆ ball (A.card^(h+(h+1))) B.E := by
+    apply (nsmul_subset_nsmul_left (union_subset hx hy)).trans
+    rw [pow_add A.card h (h+1), ball, ball, ← mul_smul]
+    exact nsmul_subset_nsmul_right (zero_signed _) (Nat.mul_le_mul_right _
+      ((Nat.sub_le (width G) 1).trans upper))
+  have few : E (X ∪ Y) s ≤ 2*profileConstant*s := by
+    have l : E (X ∪ Y) s ≤ B.H (h+(h+1)) := log_mono fit
+    have big : 1 ≤ 2*profileConstant := by linarith [profile_slack,boundedProfileConstant_ge]
+    exact l.trans ((show B.H (h+(h+1)) ≤ s by linarith only [cheap,hs']).trans
+      (le_mul_of_one_le_left (Nat.cast_nonneg _) big))
+  have : width G ≤ s := Nat.sInf_le (s:=lengths G) ⟨hs,X,Y,r,few⟩
+  unfold s at this
+  omega
+
+end
+end Green27.M4.Trail.ManyFold
+
+namespace Green27.Coincidence
+noncomputable section
+open M4 M4.Trail M4.Trail.ManyFold
+
+variable {h k : ℕ}
+
+private lemma reaches (hh : 2 ≤ h) (k : ℕ) : ∃ d : ℕ, 0 < d ∧ k ≤ blocks d h := by
+  let d := ThreeReps.height k
+  have dp : 0 < d := (ThreeReps.height_spec k).1
+  have inc : Monotone (blocks d) := by
+    apply monotone_nat_of_le_succ
+    intro n
+    rw [blocks]
+    apply Nat.le_mul_of_pos_left
+    apply Nat.choose_pos
+    rw [Nat.mul_succ]
+    omega
+  exact ⟨d,dp,(height_quota k).trans (inc hh)⟩
+
+/-- Zero in the constant case. When h < 2 and k > 1 the minimum does not
+exist, and the law below uses the empty-set branch. -/
+def exponent (h k : ℕ) : ℕ :=
+  if ok : 2 ≤ h ∧ 2 ≤ k then Nat.find (reaches ok.1 k) else 0
+
+theorem exponent_spec (hh : 2 ≤ h) (hk : 2 ≤ k) :
+    IsLeast {d : ℕ | 0 < d ∧ k ≤ blocks d h} (exponent h k) := by
+  rw [exponent,dite_eq_left (And.intro hh hk)]
+  exact ⟨Nat.find_spec (reaches hh k),fun _ hd => Nat.find_min' (reaches hh k) hd⟩
+
+theorem pair_exponent {k : ℕ} (hk : 2 ≤ k) : exponent 2 k = ThreeReps.height k := by
+  have sp := exponent_spec (by decide : 2 ≤ 2) hk
+  refine le_antisymm (sp.2 ⟨(ThreeReps.height_spec k).1,height_quota k⟩) ?_
+  apply ThreeReps.height_min sp.1.1
+  rw [← blocks_pair _ sp.1.1]
+  exact Nat.mul_le_mul_left _ sp.1.2
+
+theorem orderFactor_pos : 0 < orderFactor := by
+  have : 0 < profileConstant := by linarith [profile_slack,boundedProfileConstant_ge]
+  unfold orderFactor
+  positivity
+
+/-- A single finite law for every nontrivial quota. The threshold gives
+a matching construction. Every admissible set bounds the same intrinsic
+width, with a square-root cap for pairs that carries no exponent loss. -/
+theorem coincidence_bound (hh : 2 ≤ h) (hk : 2 ≤ k) :
+    ∃ M : ℝ, 0 < M ∧
+      (∀ (G : Type) [AddCommGroup G] [Finite G] [DecidableEq G],
+        1 < Nat.card G → 2*budget (exponent h k) h 0 + 3 ≤ (Nat.card G).minFac →
+        ∃ A : Finset G, A.Nonempty ∧ Uniform A h k ∧ Profile (exponent h k) h 0 A ∧
+          (A.card:ℝ) ≤ M * (log (Nat.card G).minFac)^(exponent h k)) ∧
+      ∀ β : ℝ, 1/(exponent h k:ℝ) < β →
+        ∃ C : ℝ, 0 < C ∧ ∀ (G : Type) [AddCommGroup G] [Finite G] [DecidableEq G]
+          (A : Finset G), A.Nonempty → Uniform A h k →
+          width G ∈ lengths G ∧ log (Nat.card G).minFac ≤ orderFactor * width G ∧
+            (width G : ℝ) ≤ min (↑(if h = 2 then K A.card else A.card^h) : ℝ)
+              (C * ((max 4 A.card : ℕ) : ℝ)^β * log (2*↑(max 4 A.card : ℕ))^4) := by
+  have sp := exponent_spec hh hk
+  have prev (d : ℕ) (hd : 0 < d) (lt : d < exponent h k) : blocks d h < k :=
+    lt_of_not_ge fun le => lt.not_ge (sp.2 (show 0 < d ∧ k ≤ blocks d h from ⟨hd,le⟩))
+  obtain ⟨M,hM,build⟩ := common_upper (exponent h k) h 0 sp.1.1
+  refine ⟨M,hM,?_,?_⟩
+  · intro G _ _ _ ng hp
+    obtain ⟨A,p,c⟩ := build G ng hp
+    exact ⟨A,card_pos.mp ((by omega : 0 < h).trans_le p.size),p.uniform hh le_rfl sp.1.2,p,c⟩
+  intro β hβ
+  obtain ⟨α,hα,lt⟩ := exists_between hβ
+  let δ := (β-α)/2
+  have hδ : 0 < δ := half_pos (sub_pos.mpr lt)
+  have hα0 : 0 < α := (one_div_pos.mpr (Nat.cast_pos.mpr sp.1.1)).trans hα
+  obtain ⟨C,hC,step⟩ := iterate_sparse_from (h+(h+1)) hα0 hδ (sparse hh hk sp.1.1 prev hα hδ)
+  rw [show α+2*δ = β by unfold δ; ring] at step
+  let C' := max ((4:ℝ)^h) C
+  have hc : 0 < C' := lt_of_lt_of_le (by positivity : 0 < (4:ℝ)^h) (le_max_left _ _)
+  refine ⟨C',hc,?_⟩
+  intro G _ _ _ A ha q
+  have easy := q.trivial_length ha hh hk
+  have mem : width G ∈ lengths G := Nat.sInf_mem (s:=lengths G) ⟨_,easy⟩
+  have raw : width G ≤ A.card^h := Nat.sInf_le easy
+  refine ⟨mem,order_of_length mem,le_min (Nat.cast_le.mpr ?_) ?_⟩
+  · split
+    next e => subst h; exact pair_width ha q hk
+    exact raw
+  by_cases hn : 4 ≤ A.card
+  · rw [max_eq_right hn]
+    let : NeZero k := ⟨by omega⟩
+    apply (step G A ha hn (width G) (inherit_rows ha hh hk q hn)).trans
+    rw [← mul_assoc]
+    exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right
+      (le_max_right _ _) (by positivity)) (pow_nonneg
+        (zero_le_one.trans (log_two_mul (by omega))) _)
+  rw [max_eq_left (by omega : A.card ≤ 4)]
+  have upper : (width G:ℝ) ≤ (4:ℝ)^h := by
+    exact_mod_cast raw.trans (Nat.pow_le_pow_left (by omega : A.card ≤ 4) h)
+  have hp : 1 ≤ ((4:ℕ):ℝ)^β := one_le_rpow (by norm_num) (hα0.trans lt).le
+  have hl : 1 ≤ log (2*((4:ℕ):ℝ)) := log_two_mul (by decide)
+  exact (upper.trans (le_max_left _ _ : (4:ℝ)^h ≤ C')).trans
+    ((le_mul_of_one_le_right hc.le hp).trans
+      (le_mul_of_one_le_right (by positivity) (one_le_pow₀ hl)))
+
+theorem many_lower (hh : 2 ≤ h) (hk : 2 ≤ k) {ε : ℝ} (he : 0 < ε)
+    (he' : ε < (exponent h k:ℝ)) :
+    ∀ᶠ P : ℕ in atTop, ∀ (G : Type) [AddCommGroup G] [Finite G] [DecidableEq G],
+      P = (Nat.card G).minFac → ∀ A : Finset G, A.Nonempty → Uniform A h k →
+        (log P)^((exponent h k:ℝ)-ε) ≤ A.card := by
+  let D := (exponent h k:ℝ)
+  have hp : 0 < D := Nat.cast_pos.mpr (exponent_spec hh hk).1.1
+  let θ := D-ε
+  have hθ : 0 < θ := sub_pos.mpr he'
+  have hgap : 1/D < 1/θ := (div_lt_div_iff₀ hp hθ).mpr (by dsimp only [θ]; linarith only [he])
+  obtain ⟨β,hβ,lt⟩ := exists_between hgap
+  let γ := 1/θ-β
+  have hγ : 0 < γ := sub_pos.mpr lt
+  obtain ⟨_,_,_,lower⟩ := coincidence_bound hh hk
+  obtain ⟨C,hC,bound⟩ := lower β hβ
+  have fc := orderFactor_pos
+  obtain ⟨N,hN⟩ := eventually_atTop.mp (log_fourth_absorb (mul_pos hC fc) hγ)
+  have hlog := tendsto_log_atTop.comp tendsto_natCast_atTop_atTop
+  filter_upwards [hlog.eventually_gt_atTop (orderFactor * (↑(max 4 N:ℕ) : ℝ)^h)]
+    with p hpN G _ _ _ eq A ha q
+  obtain ⟨_,lo,sz⟩ := bound G A ha q
+  rw [← eq] at lo
+  have hlarge : max 4 N ≤ A.card := by
+    by_contra! small
+    have raw : width G ≤ A.card^h := Nat.sInf_le (q.trivial_length ha hh hk)
+    exact hpN.not_ge (lo.trans (mul_le_mul_of_nonneg_left
+      (by exact_mod_cast raw.trans (Nat.pow_le_pow_left small.le h)) fc.le))
+  rw [max_eq_right (by omega : 4 ≤ A.card)] at sz
+  have hbound := lo.trans (mul_le_mul_of_nonneg_left (sz.trans (min_le_right _ _)) fc.le)
+  have hm : (0:ℝ) < A.card := Nat.cast_pos.mpr (card_pos.mpr ha)
+  have up : log p ≤ (A.card:ℝ)^(1/θ) := calc
+    _ ≤ orderFactor * (C * (A.card:ℝ)^β * log (2*A.card)^4) := hbound
+    _ = (A.card:ℝ)^β * (C * orderFactor * log (2*A.card)^4) := by ring
+    _ ≤ (A.card:ℝ)^β * (A.card:ℝ)^γ := mul_le_mul_of_nonneg_left (hN _ (by omega)) (by positivity)
+    _ = _ := by rw [← Real.rpow_add hm, show β+γ = 1/θ by dsimp only [γ]; ring]
+  have hinv := Real.rpow_le_rpow (log_natCast_nonneg p) up hθ.le
+  rw [← Real.rpow_mul hm.le, div_mul_cancel₀ 1 hθ.ne', Real.rpow_one] at hinv
+  exact hinv
+
+end
+end Green27.Coincidence
+
+/-! The original sparse-law criterion remains available to downstream proofs. -/
 namespace Green27.M4.Trail.ManyFold
 noncomputable section
 variable {G : Type} [AddCommGroup G] [DecidableEq G] {A E : Finset G}

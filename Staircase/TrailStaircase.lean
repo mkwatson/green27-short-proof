@@ -1,9 +1,52 @@
-import Staircase.Support
+import Staircase.ManyLaw
 import Staircase.TrailLimit
 import ThreeReps.Staircase
 
+/-! Equivalence of the pair conventions and the pair exponent. -/
 open Finset Filter Real
 open scoped Pointwise
+
+namespace Green27.M4
+
+theorem AtLeast.card_le {G : Type*} [AddCommGroup G] {A : Finset G} {k : ℕ}
+    (h : AtLeast k A) (ha : A.Nonempty) : k ≤ A.card := by
+  obtain ⟨a,ha⟩ := ha
+  obtain ⟨x,hx,hs,hd⟩ := h a ha a ha
+  let f (i : Fin k) : A := ⟨x i false,hx i false⟩
+  have inj : Function.Injective f := by
+    intro i j e
+    have same : x i false = x j false := congrArg Subtype.val e
+    by_contra ne
+    have eq := (hs i).trans (hs j).symm
+    rw [same] at eq
+    exact hd i j ne (.inl ⟨same,add_left_cancel eq⟩)
+  simpa using Fintype.card_le_of_injective f inj
+
+theorem AtLeast.uniform {G : Type} [AddCommGroup G] [DecidableEq G] {A : Finset G} {k : ℕ}
+    (h : AtLeast k A) : Coincidence.Uniform A 2 k := by
+  intro t ht
+  rw [two_nsmul] at ht
+  obtain ⟨a,ha,b,hb,rfl⟩ := mem_add.mp ht
+  obtain ⟨x,hx,hs,hd⟩ := h a ha b hb
+  let f (i : Fin k) := ({x i false,x i true} : Multiset G)
+  have inj : Function.Injective f := by
+    intro i j e
+    have mem : x i false ∈ f j := by rw [← e]; simp [f]
+    have cases : x i false = x j false ∨ x i false = x j true := by simpa [f] using mem
+    have eq := (hs i).trans (hs j).symm
+    by_contra ne
+    apply hd i j ne
+    rcases cases with m|m
+    · rw [m] at eq
+      exact .inl ⟨m,add_left_cancel eq⟩
+    rw [m, add_comm (x j false)] at eq
+    exact .inr ⟨m,add_left_cancel eq⟩
+  refine ⟨univ.image f,by simp [card_image_of_injective _ inj],?_⟩
+  intro u hu
+  obtain ⟨i,_,rfl⟩ := mem_image.mp hu
+  simp [f,hx,hs]
+
+end Green27.M4
 
 namespace Green27.M4.Trail
 
@@ -55,8 +98,6 @@ theorem atLeast_iff_kReps {G : Type*} [AddCommGroup G] [DecidableEq G]
       apply hne (hf (Subtype.ext ?_))
       exact (he i).symm.trans ((Sym2.eq_iff.mpr hs).trans (he j))
 
-/-- PROVED. The staircase criterion gives every exponent below the
-staircase height, for each fixed `k ≥ 2`. -/
 theorem staircase_lower_of_sparse (ht : StaircaseCriterion) {k : ℕ} (hk : 2 ≤ k)
     {ε : ℝ} (hε : 0 < ε) (hεh : ε < (ThreeReps.height k : ℝ)) :
     ∀ᶠ p : ℕ in primesAtTop, (log p)^((ThreeReps.height k : ℝ)-ε) ≤ (ThreeReps.M k p : ℝ) := by
@@ -135,3 +176,17 @@ theorem staircase_limit_of_sparse (ht : StaircaseCriterion) {k : ℕ} (hk : 2 �
     nlinarith only [hsmall, hhigh]
 
 end Green27.M4.Trail
+
+namespace Green27.Coincidence
+
+variable {k : ℕ}
+
+/-- A uniform lower bound for every group with sufficiently large least prime. -/
+theorem group_pair_lower (hk : 2 ≤ k) {ε : ℝ} (he : 0 < ε) (he' : ε < (ThreeReps.height k : ℝ)) :
+    ∀ᶠ P : ℕ in atTop, ∀ (G : Type) [AddCommGroup G] [Finite G] [DecidableEq G],
+      P = (Nat.card G).minFac → ∀ A : Finset G, A.Nonempty → Uniform A 2 k →
+        (log P)^((ThreeReps.height k : ℝ)-ε) ≤ A.card := by
+  rw [← pair_exponent hk] at he' ⊢
+  exact many_lower (by decide) hk he he'
+
+end Green27.Coincidence

@@ -77,6 +77,18 @@ import Staircase
 #print axioms Green27.distinctInputs_lower
 #print axioms Green27.distinctInputs_order
 
+#check @Green27.Coincidence.coincidence_bound
+#check @Green27.Coincidence.uniform_two_iff
+#check @Green27.Coincidence.pair_endpoint
+#print axioms Green27.Color.one_trail
+#print axioms Green27.Coincidence.common_upper
+#print axioms Green27.Coincidence.coincidence_bound
+#print axioms Green27.Coincidence.order_of_length
+#print axioms Green27.Coincidence.pair_width
+#print axioms Green27.Coincidence.uniform_two_iff
+#print axioms Green27.Coincidence.pair_endpoint
+#print axioms Green27.M4.Trail.ManyFold.component_rich
+
 #check @Green27.Coincidence.coincidence_law
 #check @Green27.Coincidence.many_lower
 #check @Green27.Coincidence.triple_degree
@@ -114,7 +126,8 @@ run_cmd do
   for mod in env.header.moduleNames do
     if [`Green27, `Spot, `SpotSumset].contains mod.getRoot then
       throwError "Unexpected import {mod}"
-  for root in [``Green27.Color.prime_lower, ``Spot.Blueprint.problem27_by_paths] do
+  for root in [``Green27.Color.prime_lower, ``Spot.Blueprint.problem27_by_paths,
+      ``Green27.Coincidence.coincidence_law] do
     let mut todo := [root]
     let mut seen : NameSet := {}
     let mut mods : NameSet := {}
@@ -125,14 +138,18 @@ run_cmd do
       if seen.contains name then continue
       let some idx := env.getModuleIdxFor? name | throwError "Missing module for {name}"
       let mod := env.header.moduleNames[idx.toNat]!
-      unless mod.getRoot == `SpotProgram do continue
+      unless [`SpotProgram, `Staircase, `CollisionWalk, `ThreeReps, `HFold].contains mod.getRoot do continue
       let some c := env.find? name | throwError "Missing constant {name}"
       seen := seen.insert name
       mods := mods.insert mod
       if mod == `SpotProgram.Statement then stmt := stmt.insert name
       for dep in c.getUsedConstantsAsSet do todo := dep :: todo
     logInfo m!"Root {root} uses {seen.toArray.size} local declarations from {mods.toArray.size} modules"
-    for mod in mods.toArray.qsort Name.lt do logInfo m!"module {root} {mod}"
+    for required in [``Green27.Coincidence.coincidence_bound, ``Green27.Coincidence.order_of_length,
+        ``Green27.M4.Trail.ManyFold.component_rich, ``Green27.Coincidence.pair_width,
+        ``Green27.Coincidence.common_upper, ``Green27.Color.one_trail] do
+      unless seen.contains required do throwError "{root} does not use {required}"
+    logInfo m!"Verified rectangle bound, order conversion, selector, pair estimate, construction and trail for {root}"
     logInfo m!"Statement dependencies of {root} = {stmt.toArray.qsort Name.lt}"
     if root == ``Green27.Color.prime_lower && !stmt.isEmpty then
       throwError "The direct lower bound depends on the problem interface"

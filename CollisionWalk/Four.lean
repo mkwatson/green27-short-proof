@@ -56,22 +56,23 @@ theorem inversion (h : PrimeBound) : LowerBound := by
 
 
 theorem four_prime : PrimeBound := by
-  have tables := Trail.sparse_tables 4 3 (by decide) (by decide) (3/8) (1/100)
-    (by norm_num) (by norm_num)
-  obtain ⟨C,hC,bound⟩ := Trail.group_of_sparse_table (k := 4) (by decide)
-    (show (0:ℝ) < 3/8 by norm_num) (show (0:ℝ) < 1/100 by norm_num) tables
-  refine ⟨C,hC,?_⟩
+  obtain ⟨_,_,_,lower⟩ := Coincidence.coincidence_bound (by decide : 2 ≤ 2) (by decide : 2 ≤ 4)
+  obtain ⟨C,hC,bound⟩ := lower (2/5) (by
+    rw [Coincidence.pair_exponent (by decide),Trail.height_four]
+    norm_num)
+  refine ⟨Color.orderFactor * C, mul_pos Coincidence.orderFactor_pos hC, ?_⟩
   intro p hp A ne four
-  haveI : Fact p.Prime := ⟨hp⟩
-  have h := bound (ZMod p) A ne (show AtLeast 4 A from four)
-  rw [Nat.card_zmod, hp.minFac_eq] at h
-  have hn : (1:ℝ) ≤ A.card := by exact_mod_cast card_pos.mpr ne
-  have hl : 0 ≤ log (2*(A.card:ℝ)) := log_nonneg (by linarith)
-  have hpow := Real.rpow_le_rpow_of_exponent_le hn
-    (show (3/8:ℝ)+2*(1/100) ≤ 2/5 by norm_num)
-  have h' := h.trans (mul_le_mul_of_nonneg_left
-    (mul_le_mul_of_nonneg_right hpow (pow_nonneg hl 5)) hC.le)
-  exact h'.trans_eq (by ring)
+  have : Fact p.Prime := ⟨hp⟩
+  have q : AtLeast 4 A := four
+  obtain ⟨_,lo,sz⟩ := bound (ZMod p) A ne q.uniform
+  rw [Nat.card_zmod, hp.minFac_eq] at lo
+  rw [max_eq_right (q.card_le ne)] at sz
+  have h := lo.trans (mul_le_mul_of_nonneg_left (sz.trans (min_le_right _ _))
+    Coincidence.orderFactor_pos.le)
+  rw [← mul_assoc,← mul_assoc] at h
+  exact h.trans (mul_le_mul_of_nonneg_left (pow_le_pow_right₀ (log_two_mul
+    (show 2 ≤ A.card by have := q.card_le ne; omega)) (by decide))
+    (mul_nonneg (mul_pos Coincidence.orderFactor_pos hC).le (by positivity)))
 
 theorem four_lower : LowerBound := inversion four_prime
 

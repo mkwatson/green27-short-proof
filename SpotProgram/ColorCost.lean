@@ -171,35 +171,23 @@ theorem estimate (h : Offers B X P d m) (he : -P = P) (hp : 0 ∈ P)
   have hj' : 1 ≤ j := by by_contra! h'; rw [show j=0 by omega] at hj; norm_num at hj
   obtain ⟨R,hR,hr,hh⟩ := h.card he hp hb hd hc (slots_pos _ _) hx (rounds_enough hj' hN)
   refine ⟨R,hR,hr,?_⟩
-  let l := load (rounds b j) N
-  let s := slots t (2^j)
-  have ha : 0 < ((s • B).card:ℝ) := Nat.cast_pos.mpr (card_pos.mpr (Nonempty.nsmul ⟨0,hb⟩))
-  have hu : 0 < ((l • P).card:ℝ) := Nat.cast_pos.mpr (card_pos.mpr (Nonempty.nsmul ⟨0,hp⟩))
-  have hv : 0 < (((8*l) • R).card:ℝ) := Nat.cast_pos.mpr (card_pos.mpr (Nonempty.nsmul ⟨0,hR⟩))
-  have hh' := log_le_log (Nat.cast_pos.mpr (card_pos.mpr (Nonempty.nsmul ⟨0,hz⟩)))
-    (Nat.cast_le (α:=ℝ) |>.mpr hh)
-  rw [Nat.cast_mul,Nat.cast_ofNat,Nat.cast_mul,Nat.cast_mul,Nat.cast_pow] at hh'
-  rw [log_mul (by norm_num) (by exact (mul_pos (pow_pos ha _) (mul_pos hu hv)).ne'),
-    log_mul (pow_pos ha _).ne' (mul_pos hu hv).ne',log_pow,log_mul hu.ne' hv.ne'] at hh'
-  push_cast at hh'
+  have hlog := (log_nat_mono hh).trans
+    ((log_nat_mul_le _ _).trans (add_le_add le_rfl
+      ((log_nat_mul_le _ _).trans (add_le_add le_rfl (log_nat_mul_le _ _)))))
+  simp only [Nat.cast_ofNat, Nat.cast_pow, log_pow] at hlog
+  push_cast at hlog
   have hc' := endpoint_cost hs hB hb hj ht b
   unfold E at *
-  linarith only [hh',hc']
+  linarith only [hlog,hc']
 
-
-theorem mono_E (ha : 0 ∈ A) (hB : B ⊆ A) (h : N ≤ t) : E B N ≤ E A t := by
-  by_cases hn : (N • B).Nonempty
-  · exact log_le_log (Nat.cast_pos.mpr (card_pos.mpr hn))
-      (Nat.cast_le.mpr (card_le_card (nsmul_subset_nsmul hB ha h)))
-  · simpa only [E,not_nonempty_iff_eq_empty.mp hn,card_empty,Nat.cast_zero,log_zero] using
-      log_natCast_nonneg (t • A).card
+theorem mono_E (ha : 0 ∈ A) (hB : B ⊆ A) (h : N ≤ t) : E B N ≤ E A t :=
+  log_mono (nsmul_subset_nsmul hB ha h)
 
 theorem repeat_E {r : ℕ} (hb : 0 ∈ B) (hn : N ≤ r*t) : E B N ≤ (r:ℝ)*E B t := by
   apply (mono_E hb (Subset.refl _) hn).trans
   unfold E
-  rw [Nat.mul_comm r t,mul_nsmul,← Real.log_pow]
-  exact log_le_log (Nat.cast_pos.mpr (card_pos.mpr (Nonempty.nsmul (Nonempty.nsmul ⟨0,hb⟩))))
-    (by exact_mod_cast card_nsmul_le)
+  rw [Nat.mul_comm r t,mul_nsmul,← Real.log_pow,← Nat.cast_pow]
+  exact log_nat_mono card_nsmul_le
 
 def auxCost (b j : ℕ) : ℝ :=
   ((4*(2^j)^(degree b) : ℕ):ℝ) *

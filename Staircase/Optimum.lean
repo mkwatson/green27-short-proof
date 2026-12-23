@@ -17,6 +17,11 @@ lemma blocks_pair (d : ℕ) (hd : 0 < d) :
     Nat.choose_succ_succ' (n+1+n) n,Nat.choose_symm_add,← two_mul]
   simp [blocks,show (n+1)*2-1 = n+1+n by omega]
 
+lemma height_quota (k : ℕ) : k ≤ blocks (ThreeReps.height k) 2 := by
+  have e := blocks_pair (ThreeReps.height k) (ThreeReps.height_spec k).1
+  have := (ThreeReps.height_spec k).2
+  omega
+
 theorem Profile.uniform {G : Type} [AddCommGroup G] [DecidableEq G]
     {A : Finset G} {d H R h k : ℕ} (p : Profile d H R A)
     (hh : 2 ≤ h) (hi : h ≤ H) (hk : k ≤ blocks d h) : Uniform A h k := by

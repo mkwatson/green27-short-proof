@@ -121,28 +121,23 @@ private theorem core (hs : ∀ i ∈ I, WeightedSupply B P μ d (x i)) (h : r*(�
   omega
 
 /-- A color never repeats, although vertices may repeat. -/
-private theorem trail {U : Finset G} {L : Finset ι}
-    (hs : -P = P) (hc : ∀ a ∈ U, r < (incident U P x I a).card)
-    (hm : L.card + m ≤ r+1) {a : G} (ha : a ∈ U) :
-    ∃ S ⊆ I \ L, S.card = m ∧ ∃ T ⊆ S, ∃ b ∈ U, ∃ e ∈ m • P,
+private theorem trail {U : Finset G} {V : Finset ι}
+    (hs : -P = P) (hc : ∀ a ∈ U, m ≤ (incident U P x V a).card) {a : G} (ha : a ∈ U) :
+    ∃ S ⊆ V, S.card = m ∧ ∃ T ⊆ S, ∃ b ∈ U, ∃ e ∈ m • P,
       ∑ i ∈ S, x i = a-b+e+2 • (∑ i ∈ T, x i) := by
-  induction m generalizing a L with
+  induction m generalizing a V with
   | zero =>
     exact ⟨∅,empty_subset _,rfl,∅,subset_rfl,a,ha,0,by simp,by simp⟩
   | succ m ih =>
-    have hn : ¬incident U P x I a ⊆ L := fun h => by
-      have := card_le_card h
-      have := hc a ha
-      omega
-    obtain ⟨i,hi,hL⟩ := not_subset.mp hn
+    obtain ⟨i,hi⟩ := card_pos.mp ((Nat.zero_lt_succ m).trans_le (hc a ha))
     obtain ⟨hi,b,hb,h⟩ := mem_filter.mp hi
-    have hh : (insert i L).card + m ≤ r+1 := by rw [card_insert_of_notMem hL]; omega
-    obtain ⟨S,hS,hcS,T,hT,c,hc',e,he,heq⟩ := ih hh hb
-    have hn : i ∉ S := fun h => (mem_sdiff.mp (hS h)).2 (mem_insert_self _ _)
-    have ht : i ∉ T := fun h => hn (hT h)
-    have hsub : S ⊆ I \ L := hS.trans (fun _ h => mem_sdiff.mpr ⟨(mem_sdiff.mp h).1,
-      fun h' => (mem_sdiff.mp h).2 (mem_insert_of_mem h')⟩)
-    refine ⟨insert i S,insert_subset (mem_sdiff.mpr ⟨hi,hL⟩) hsub,by
+    have hc' (v : G) (hv : v ∈ U) : m ≤ (incident U P x (V.erase i) v).card := by
+      simpa [incident, filter_erase] using (Nat.sub_le_sub_right (hc v hv) 1).trans
+        (pred_card_le_card_erase (s := incident U P x V v) (a := i))
+    obtain ⟨S,hS,hcS,T,hT,c,hc',e,he,heq⟩ := ih hc' hb
+    have hn : i ∉ S := fun hi => (mem_erase.mp (hS hi)).1 rfl
+    have ht : i ∉ T := fun hi => hn (hT hi)
+    refine ⟨insert i S,insert_subset hi (hS.trans (erase_subset _ _)),by
       rw [card_insert_of_notMem hn,hcS],?_⟩
     rw [succ_nsmul,sum_insert hn,heq]
     rcases h with h|h
@@ -159,8 +154,8 @@ theorem one_trail (hp : -P = P) (hs : ∀ i ∈ I, WeightedSupply B P μ d (x i)
       ∃ b ∈ B-B, ∃ e ∈ S.card • P, ∑ i ∈ S, x i = b+e+2 • (∑ i ∈ T, x i) := by
   obtain ⟨U,hU,⟨a,ha⟩,hc⟩ := core hs h
   obtain ⟨S,hS,hcS,T,hT,b,hb,e,he,heq⟩ :=
-    trail (L := ∅) (m := r+1) hp hc (by simp) ha
-  refine ⟨S,hS.trans sdiff_subset,hcS,?_⟩
+    trail (V := I) (m := r+1) hp hc ha
+  refine ⟨S,hS,hcS,?_⟩
   rw [hcS]
   by_cases hle : 2*T.card ≤ r+1
   · exact ⟨T,hT,hle,_,sub_mem_sub (hU ha) (hU hb),e,he,heq⟩

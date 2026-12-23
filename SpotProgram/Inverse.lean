@@ -1,9 +1,5 @@
-module
-
-public import SpotProgram.InverseBoth
-public import SpotProgram.PrimeLower
-
-@[expose] public section
+import SpotProgram.InverseBoth
+import SpotProgram.PrimeLower
 
 /-! A family of no-unique-sum sets simultaneously obstructs contained unions
 of translated self-sums and external covers built from small bases. -/

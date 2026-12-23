@@ -1,28 +1,25 @@
-# Green's Problem 27: a short, self-contained proof of the lower bound
+# Coincidences in finite sumsets
 
-**Zecheng Li proved Green's Problem 27**: the smallest set A in Z/pZ in which every sum a+b has a second representation has size of order (log p)². See his paper ([Zenodo 25440649](https://zenodo.org/records/25440649)) and his [Lean formalization](https://github.com/lang1lang1/Green-Problem-27).
+**PROVED** · One finite estimate gives the coincidence law for every fixed arity and quota, and the lower bound in Green's Problem 27 with its explicit coefficient. [Paper, eight pages](Green27.pdf) · [Markdown](PROOF.md) · [Finite theorem](Staircase/ManyLower.lean#L91)
 
-This repository gives a **different, self-contained proof of the lower bound m(p) ≥ c(log p)²**, machine-checked in Lean 4:
+Let P be the least prime divisor of the order of a nontrivial finite abelian group. Count unordered representations, including the input, and allow repeated summands. For h,k ≥ 2 the least positive d satisfying k(d!)^h h! ≤ (dh)! gives the exponent of the minimum size, uniformly as P grows. The theorem also controls the minimum length of an ordered rectangle with no unique sum and bounded sumset growth. For two summands this length is at most ⌈√|A|⌉. Taking h = k = 2 yields m(p) ≥ c(log p)² for every odd prime, with no loss in the exponent.
 
-- **Short.** The paper is 6 pages ([PDF](Green27.pdf), [Markdown](PROOF.md)).
-- **Independent of Li's code.** The Lean development depends only on Mathlib and uses no theorem or file from Li's project. The only things shared are the statement definitions (`NoUniqueSums`, `minimum`, `m`), which are character-for-character the same as Li's, so the theorem is literally the same claim.
-- **Different method.**
-  - Pascal slices replace the shortest-word reduction.
-  - A difference graph and packing estimates replace frequency grouping.
-  - The core counts sums by the endpoints of trails with distinct colors, by induction on sum length.
+Zecheng Li proved Green's Problem 27. See his [paper](https://zenodo.org/records/25440649) and [formalization](https://github.com/lang1lang1/Green-Problem-27). This development uses Mathlib alone. The problem definitions in [Statement.lean](SpotProgram/Statement.lean) are unchanged.
 
-The project also proves several related results; see [Further results](#further-results-all-lean-verified-same-mathlib-only-project).
-
-**AI assistance.** This work was produced with AI assistance (OpenAI Codex with GPT-6.3 Astra, and Anthropic Claude) and checked in Lean. It has not been peer reviewed. The Lean statements are the reliable part; please read them before relying on the paper. We make no claim of priority beyond what is stated here.
+**AI assistance.** This work was produced with AI assistance and checked in Lean. It has not been peer reviewed. The Lean statements specify the results.
 
 ## Theorems
 
 | Lean declaration | Statement |
 |---|---|
-| [`Green27.Color.prime_lower`](SpotProgram/PrimeLower.lean) | For every prime p and nonempty A ⊆ Z/pZ with no unique pair sum, \|A\| ≥ c(log p)², with one absolute c > 0. The statement uses no project definitions. |
-| [`Spot.Blueprint.problem27_by_paths`](SpotProgram/ColorFinish.lean) | ∃ c > 0, ∀ prime p ≥ 3, c(log p)² ≤ m(p), with m as defined in [Statement.lean](SpotProgram/Statement.lean). |
+| [`Green27.Coincidence.coincidence_bound`](Staircase/ManyLower.lean#L91) | A finite estimate for the common rectangle length and a matching construction at the factorial threshold. |
+| [`Green27.Coincidence.coincidence_law`](Staircase/ManyLaw.lean#L84) | Both bounds for the minimum and the small-arity and small-quota cases. |
+| [`Green27.Coincidence.uniform_two_iff`](SpotProgram/PrimeLower.lean#L10) | The (2,2) multiset condition is equivalent to a different unordered pair for every input. |
+| [`Green27.Coincidence.pair_endpoint`](SpotProgram/PrimeLower.lean#L37) | The exact quadratic lower bound in finite groups, obtained from the common estimate. |
+| [`Green27.Color.prime_lower`](SpotProgram/PrimeLower.lean) | The prime-field lower bound stated directly without project definitions. |
+| [`Spot.Blueprint.problem27_by_paths`](SpotProgram/ColorFinish.lean) | For every prime p ≥ 3, c(log p)² ≤ m(p). |
 
-The original and ported theorems use only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. The audit transcript lists the checked declarations. An independent kernel replay accepted the initial lower-bound proof before the port. [Axiom audit](audit.log) · [Initial kernel replay](verify.log)
+The [audit](Audit.lean) follows local proof dependencies of both results and checks that they use the same finite theorem. It also expands the Problem 27 statements without project notation and prints the axioms. [Build](build.log) · [Audit transcript](audit.log) · [Source checks](measure.log)
 
 | Additional result | Entry point |
 |---|---|
@@ -45,11 +42,11 @@ Write M_k(p) for the least size of a nonempty A ⊆ Z/pZ in which every attained
 | `ThreeReps.staircase` | M_k(p) ≤ K(log p)^{h(k)} for all k ≥ 2 and all p ≥ 2k−1, with one absolute K. |
 | `Green27.Coincidence.group_staircase` | The same exponent law in every finite abelian group, with P in place of p. |
 | `HFold.mh_lower`, `HFold.mh_upper` | For h-fold sums (every h-multiset has a different one with the same sum), the minimum size is (log p)^{2+o(1)} for each fixed h ≥ 3. |
-| `Green27.Walk.collisionWalk` | The Collision Walk theorem: a local "payment" condition on rewrite rules forces a route beating averages. Several results above are re-derived through it. |
+| `Green27.Walk.collisionWalk` | A local payment condition on rewrite rules forces a route beating averages. Several results above are re-derived through it. |
 | `Green27.Walk.popular_difference_dimension` and relatives | Dimension bounds for sets with popular differences and for a+2b patterns. |
-| `Green27.distinctInputs_order` | Sums with distinct inputs in groups of odd order: the minimum is Θ((log P)²). |
+| `Green27.distinctInputs_order` | The minimum for sums with distinct inputs in groups of odd order is Θ((log P)²). |
 | `Spot.Blueprint.problem27_by_paths_explicit` | An explicit constant c in m(p) ≥ c(log p)². It is valid but astronomically small. |
-| [`Green27.Coincidence.coincidence_law`, `many_lower`](Staircase/ManyLaw.lean) | For h,k ≥ 2, the minimum size with k unordered representations of every attained h-fold sum is (log P)^{d+o(1)}, where d is the least positive integer with k(d!)^h h! ≤ (dh)!. The law also covers h ≤ 1 and k ≤ 1. |
+| [`Green27.Coincidence.coincidence_law`](Staircase/ManyLaw.lean), [`many_lower`](Staircase/ManyLower.lean) | For h,k ≥ 2, the minimum size with k unordered representations of every attained h-fold sum is (log P)^{d+o(1)}, where d is the least positive integer with k(d!)^h h! ≤ (dh)!. The law also covers h ≤ 1 and k ≤ 1. |
 | [`Green27.Coincidence.triple_degree`, `triple_sixteen`](Staircase/ManyLaw.lean) | Sixteen unordered representations of each attained triple sum give exponent 3. The upper witness also has at least sixteen representations by distinct inputs. |
 | [`Spot.Inverse.no_dichotomy`, `unions`](SpotProgram/Inverse.lean) | For every fixed positive q and all sufficiently large primes, some no-unique-sum set of size O((log p)²) has neither a contained union of at most q translated self-sums capturing a 1/q fraction, nor any union cover with total base size at most q⌊log₂ p⌋. The finite bound quantifies over all families simultaneously. |
 | [`Spot.Blueprint.Joint.rank'_of_progressions`](SpotProgram/Progressions.lean) | A finite criterion for a small non-rectifiable subset of a no-unique-sum set when enough components lie in short arithmetic progressions. Each component may have its own step and gaps. |
@@ -58,31 +55,36 @@ We know of no prior result giving the exact exponents h(k) for k ≥ 4, but we h
 
 ## Reading guide
 
-Section numbers refer to the paper ([PDF](Green27.pdf), [Markdown](PROOF.md)).
-
 | Paper | Lean entry points |
 |---|---|
-| §1. Split a sum in a rectangle | [Slices](SpotProgram/Slices.lean), [SumCounts](SpotProgram/SumCounts.lean), [PrimeLower](SpotProgram/PrimeLower.lean) |
-| §2. Count by trail endpoints | [ColorPath](SpotProgram/ColorPath.lean), [ColorLists](SpotProgram/ColorLists.lean), [ColorBatch](SpotProgram/ColorBatch.lean) |
-| §3. Control all displacements | [NetCover](SpotProgram/NetCover.lean), [NetThin](SpotProgram/NetThin.lean), [NetTable](SpotProgram/NetTable.lean) |
-| §4. Choose centers and trim the partner sets | [ShiftNet](SpotProgram/ShiftNet.lean), [ScoreNet](SpotProgram/ScoreNet.lean), [CappedSum](SpotProgram/CappedSum.lean), [Residual](SpotProgram/Residual.lean), [BuildLayout](SpotProgram/BuildLayout.lean) |
-| §5. Supply the edges | [ColorSelect](SpotProgram/ColorSelect.lean), [ColorSplit](SpotProgram/ColorSplit.lean), [ColorScale](SpotProgram/ColorScale.lean) |
-| §6. Bound the packing numbers | [RadiusPair](SpotProgram/RadiusPair.lean), [Readiness](SpotProgram/Readiness.lean), [Clusters](SpotProgram/Clusters.lean), [RadiusStep](SpotProgram/RadiusStep.lean), [RadiusDescend](SpotProgram/RadiusDescend.lean), [Compression](SpotProgram/Compression.lean) |
-| §7. Add the costs and induct | [ColorStage](SpotProgram/ColorStage.lean), [ColorProfile](SpotProgram/ColorProfile.lean) |
+| §1. Construction | [Dyadic core](ThreeReps/StaircaseCore.lean) · [Partitions](Staircase/PartitionStaircase.lean) · [Simultaneous quotas](Staircase/Quota.lean) |
+| §2. Rectangle length and the selector | [Width](Staircase/RectangleWidth.lean) · [Pascal slices](SpotProgram/Slices.lean) · [Selector exchange](Staircase/ManyTables.lean#L121) |
+| §3. Colored trails and offsets | [One trail](SpotProgram/ColorPath.lean) · [Cover](Staircase/TrailCover.lean) · [Iteration](Staircase/SparseIteration.lean) |
+| §4. Partition obstruction | [Products](Staircase/ManyPower.lean) · [Scores](Staircase/ManyPeak.lean) · [Cancellation](Staircase/TrailMatches.lean) · [Counting](Staircase/ManyFinish.lean) |
+| §5. Pair scale | [Exits](SpotProgram/Exit.lean) · [Batching](SpotProgram/ColorBatch.lean) · [Pair width](Staircase/RectangleWidth.lean#L159) |
+| §§6 and 7. Directions and edges | [Stable cover](SpotProgram/NetCover.lean) · [Layout](SpotProgram/BuildLayout.lean) · [Selection](SpotProgram/ColorSelect.lean) · [Supply](SpotProgram/ColorScale.lean) |
+| §§8 and 9. Packing and induction | [Contraction](SpotProgram/RadiusStep.lean) · [Packing](SpotProgram/RadiusDescend.lean) · [Compression](SpotProgram/Compression.lean) · [Growth](SpotProgram/ColorProfile.lean) |
 
-**Generality.** The paper assumes every small rectangle has an exit. The Lean argument proves the growth bound in any abelian group and allows a small number of exceptions per row. See [FewClosed](SpotProgram/Exit.lean) and [few_profile](SpotProgram/ColorProfile.lean). The formalization packages the row witnesses at the point of preparation. The definitions `shifts` and `near` do not inspect those witnesses, and `residual_count` works for an arbitrary family of sets.
+The pair argument in Lean permits some exceptions to the exit hypothesis. See [FewClosed](SpotProgram/Exit.lean). The paper uses only the case with no exceptions.
 
-## Build
+## Lean source size
 
-```sh
-lake exe cache get   # Mathlib cache
-lake build
-lake env lean Audit.lean   # prints the statements and their axioms
-```
+Counts include comments and blank lines and exclude Mathlib. The two entry-point counts include their repository-local imports. The project total includes the audit and the original public helper proofs retained for downstream users.
 
-The additional library entry points are `ThreeReps`, `Staircase`, `HFold`, and `CollisionWalk`. The default build includes all five libraries. Run `lake env lean Audit.lean` for the declarations and their axioms.
+| Scope | Previous lines | Current lines |
+|---|---:|---:|
+| Problem 27 entry point (`SpotProgram.ColorFinish`) | 5,716 | 15,958 |
+| Coincidence law entry point (`Staircase.ManyLaw`) | 11,480 | 15,957 |
+| Shared by both entry points | 840 | 15,824 |
+| Union of both entry points | 16,356 | 16,091 |
+| `SpotProgram/` | 9,699 | 9,502 |
+| All Lean files | 23,360 | 23,911 |
 
-The project uses Lean 4.35.0 ([lean-toolchain](lean-toolchain)) and the pinned Mathlib in [lake-manifest.json](lake-manifest.json). [check](check) reruns the independent kernel replay; it needs `lean4export` and `nanoda`.
+The proof compressions save 102 lines in six `SpotProgram/` files. The unification moves the explicit rectangle estimate into `Staircase/`.
+
+## Verification
+
+The five default libraries use the compiler in [lean-toolchain](lean-toolchain) and the Mathlib revision in [lake-manifest.json](lake-manifest.json). Run `lake build` and `lake env lean Audit.lean` to reproduce the build and axiom audit. The separate [kernel replay script](check) requires lean4export and nanoda. The [replay transcript](verify.log) records an earlier version of the lower-bound proof.
 
 ## License
 

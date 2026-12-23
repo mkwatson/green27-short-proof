@@ -1,5 +1,3 @@
-module
-
-public import SpotProgram.ColorFinish
-public import SpotProgram.Inverse
-public import SpotProgram.Progressions
+import SpotProgram.ColorFinish
+import SpotProgram.Inverse
+import SpotProgram.Progressions

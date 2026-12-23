@@ -1,5 +1,5 @@
-180 Lean sources reachable from the Lake targets and audit. Mathlib is the only direct package requirement.
-Axiom transcript covers 69 requested declarations with only standard axioms.
+183 Lean sources reachable from the Lake targets and audit. Mathlib is the only direct package requirement.
+Axiom transcript covers 77 requested declarations with only standard axioms.
 Checked 119 reference Lean sources. No shared library module paths.
 The three shared statement definitions match character for character.
 3-line overlap SpotProgram.Statement 13-16 with Green27/Basic.lean 8-12

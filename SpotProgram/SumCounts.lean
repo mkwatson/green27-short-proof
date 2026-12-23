@@ -17,7 +17,7 @@ namespace Green27
 
 variable {G : Type*}
 
-private theorem log_nat_mono {a b : ℕ} (hab : a ≤ b) : log a ≤ log b := by
+public theorem log_nat_mono {a b : ℕ} (hab : a ≤ b) : log a ≤ log b := by
   rcases Nat.eq_zero_or_pos a with rfl | ha
   · simpa using Real.log_natCast_nonneg b
   · exact Real.log_le_log (by exact_mod_cast ha) (by exact_mod_cast hab)
@@ -37,19 +37,15 @@ public theorem E_le (A : Finset G) (hn : A.Nonempty) (t : ℕ) :
       Real.log_le_log (by exact_mod_cast hpos) (by exact_mod_cast Finset.card_nsmul_le)
     _ = (t : ℝ) * log A.card := by rw [Nat.cast_pow, Real.log_pow]
 
-public theorem log_add (A B : Finset G) :
-    log (A + B).card ≤ log A.card + log B.card := by
-  rcases A.eq_empty_or_nonempty with rfl | hA
-  · simpa using Real.log_natCast_nonneg B.card
-  rcases B.eq_empty_or_nonempty with rfl | hB
-  · simpa using Real.log_natCast_nonneg A.card
-  calc
-    log (A + B).card ≤ log ((A.card * B.card : ℕ) : ℝ) :=
-      log_nat_mono Finset.card_add_le
-    _ = log A.card + log B.card := by
-      rw [Nat.cast_mul, Real.log_mul]
-      · exact_mod_cast hA.card_ne_zero
-      · exact_mod_cast hB.card_ne_zero
+public theorem log_nat_mul_le (a b : ℕ) : log (a * b : ℕ) ≤ log a + log b := by
+  rcases Nat.eq_zero_or_pos a with rfl | ha
+  · simpa using Real.log_natCast_nonneg b
+  rcases Nat.eq_zero_or_pos b with rfl | hb
+  · simpa using Real.log_natCast_nonneg a
+  rw [Nat.cast_mul, Real.log_mul (by exact_mod_cast ha.ne') (by exact_mod_cast hb.ne')]
+
+public theorem log_add (A B : Finset G) : log (A + B).card ≤ log A.card + log B.card :=
+  (log_nat_mono Finset.card_add_le).trans (log_nat_mul_le _ _)
 
 public theorem log_sum {ι : Type*} (s : Finset ι) (f : ι → Finset G) :
     log (∑ i ∈ s, f i).card ≤ ∑ i ∈ s, log (f i).card := by

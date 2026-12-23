@@ -1,6 +1,6 @@
 import Staircase.TrailUniform
 import Staircase.TrailProjection
-import Staircase.Optimum
+import Staircase.RectangleWidth
 import HFold.Projection
 
 /-! The vertices are unordered h-tuples. Cyclic shifts inside each component
@@ -115,7 +115,107 @@ private lemma walk (B : Parts A) (u v : Multiset G) (cu : u.card + v.card = h)
     rw [← add_assoc,add_comm u.sum,← add_assoc u.sum,add_comm u.sum]
     exact (component _ _).trans (adjacent (mem x hx) (mem _ hr) near) step
 
-private lemma component_rich (B : Parts A) (q : Uniform A h k)
+/-- Test all occupied fibers at once. A unique ordered split against
+a translated component fixes a single inverse for every representation
+of the selected total, including repeated letters. -/
+theorem component_rich [Finite G] (B : Parts A) (q : Uniform A h k)
+    (hl : 4 * (h • A).card ≤ L) (hn : A.card ≤ L)
+    (free : ∀ X ⊆ ball L B.E, ∀ Y ⊆ ball L B.E, ¬ Ravel X Y)
+    (s : G) (hs : s ∈ h • A) :
+    ∃ W : Finset (Multiset G), k ≤ W.card ∧ ∀ u ∈ W, u.card = h ∧
+      (∀ z ∈ u, z ∈ B.R) ∧ (component (h • A) B.E).r s u.sum := by
+  classical
+  let V := h • A
+  let c := component V B.E
+  let U := V.filter (fun z => c.r s z)
+  have hU : U.Nonempty := ⟨s,mem_filter.mpr ⟨hs,c.refl _⟩⟩
+  let := Fintype.ofFinite G
+  let T := A.image B.rep
+  let choices := univ.filter (fun f : G → G => ∀ i ∈ T, f i ∈ A ∧ B.rep (f i) = i)
+  let value (f : G → G) := ∑ i ∈ T, (f i - i)
+  let X := choices.image value
+  let Y := U.image (· - s)
+  have hx : X.Nonempty := by
+    choose! f hf he using (fun i (hi : i ∈ T) => mem_image.mp hi)
+    exact ⟨_,mem_image_of_mem value (mem_filter.mpr ⟨mem_univ f,fun i hi => ⟨hf i hi,he i hi⟩⟩)⟩
+  have bound : X ⊆ ball L B.E := by
+    intro a ha
+    obtain ⟨f,hf,rfl⟩ := mem_image.mp ha
+    apply ball_mono (show T.card*1 ≤ L by rw [mul_one]; exact card_image_le.trans hn)
+    apply sum_ball
+    intro i hi
+    obtain ⟨ha,he⟩ := (mem_filter.mp hf).2 i hi
+    exact ball_one (by simpa only [he] using B.off _ ha)
+  have bound' : Y ⊆ ball L B.E := by
+    intro b hb
+    obtain ⟨t,ht,rfl⟩ := mem_image.mp hb
+    exact ball_mono hl (diameter hs (mem_filter.mp ht).1 (mem_filter.mp ht).2)
+  have bad := free X bound Y bound'
+  have uniq : ¬ ∀ a ∈ X, ∀ b ∈ Y, ∃ c ∈ X, ∃ d ∈ Y, a+b=c+d ∧ a ≠ c :=
+    fun e => bad ⟨hx,hU.image _,e⟩
+  push Not at uniq
+  obtain ⟨a,ha,b,hb,single⟩ := uniq
+  obtain ⟨f,hf,rfl⟩ := mem_image.mp ha
+  obtain ⟨t,ht,rfl⟩ := mem_image.mp hb
+  obtain ⟨htV,hst⟩ := mem_filter.mp ht
+  obtain ⟨W,cw,good⟩ := q t htV
+  have restore (u) (hu : u ∈ W) (x : G) (hx : x ∈ u) : f (B.rep x) = x := by
+    obtain ⟨v,rfl⟩ := Multiset.exists_cons_of_mem hx
+    obtain ⟨cv,sub,et⟩ := good _ hu
+    have xa := sub x (by simp)
+    have ix : B.rep x ∈ T := mem_image_of_mem _ xa
+    let z := f (B.rep x)
+    have ⟨hz,e⟩ : z ∈ A ∧ B.rep z = B.rep x := (mem_filter.mp hf).2 _ ix
+    rw [Multiset.sum_cons] at et
+    have nv : z+v.sum ∈ V := by
+      have tot := sum_mem_letters (s := z ::ₘ v) (by
+        intro y hy
+        rcases Multiset.mem_cons.mp hy with rfl|hy
+        · assumption
+        exact sub y (by simp [hy]))
+      rw [Multiset.card_cons] at cv
+      rwa [Multiset.sum_cons,Multiset.card_cons,cv] at tot
+    have hd : z+v.sum-t ∈ ball 4 B.E := by
+      rw [← et,add_sub_add_right_eq_sub]
+      have h := ball_sub (ball_one (B.off z hz)) (ball_one (B.off x xa))
+      rw [e,sub_sub_sub_cancel_right] at h
+      exact ball_mono (by decide) h
+    have hm : z+v.sum ∈ U := mem_filter.mpr ⟨nv,c.trans hst (adjacent htV nv hd)⟩
+    let g := Function.update f (B.rep x) x
+    have hg : g ∈ choices := by
+      refine mem_filter.mpr ⟨mem_univ _,fun i hi => ?_⟩
+      by_cases h : i = B.rep x
+      · subst i; simpa [g] using xa
+      simpa [g,h] using (mem_filter.mp hf).2 i hi
+    have diff : value f + x = value g + z := by
+      unfold value
+      rw [← add_sum_erase T _ ix,← add_sum_erase T (fun i => g i-i) ix]
+      have same : ∑ i ∈ T.erase (B.rep x), (g i-i) = ∑ i ∈ T.erase (B.rep x), (f i-i) :=
+        sum_congr rfl fun i hi => by simp [g,(mem_erase.mp hi).1]
+      rw [same,show g (B.rep x) = x by simp [g]]
+      unfold z
+      abel
+    have equal := single (value g) (mem_image_of_mem value hg) _ (mem_image_of_mem (· - s) hm)
+      (by rw [← et,← add_sub_assoc,← add_assoc,diff,add_assoc,add_sub_assoc])
+    rw [equal] at diff
+    exact (add_left_cancel diff).symm
+  have back (u) (hu : u ∈ W) : (u.map B.rep).map f = u := by
+    rw [Multiset.map_map]
+    exact (Multiset.map_congr rfl (g := id) (restore u hu)).trans (Multiset.map_id _)
+  refine ⟨W.image (Multiset.map B.rep),?_,?_⟩
+  · rwa [card_image_of_injOn (fun a ha b hb he =>
+      (back a ha).symm.trans ((congrArg (Multiset.map f) he).trans (back b hb)))]
+  intro u hu
+  obtain ⟨v,hv,rfl⟩ := mem_image.mp hu
+  obtain ⟨cv,sub,tot⟩ := good _ hv
+  refine ⟨by simpa using cv,?_,?_⟩
+  · intro z hz
+    obtain ⟨y,hy,rfl⟩ := Multiset.mem_map.mp hz
+    exact B.mem y (sub _ hy)
+  apply c.trans hst
+  simpa [tot] using walk B 0 v (h := h) (by simpa using cv) (by simp) sub
+
+private lemma component_rich_of_chart (B : Parts A) (q : Uniform A h k)
     (hl : 4 * (h • A).card ≤ L) (chart : Chart B.E L)
     (s : G) (hs : s ∈ h • A) :
     ∃ W : Finset (Multiset G), k ≤ W.card ∧ ∀ u ∈ W, u.card = h ∧
@@ -189,8 +289,10 @@ private lemma component_rich (B : Parts A) (q : Uniform A h k)
   apply c.trans hst
   simpa [tot] using walk B 0 v (h := h) (by simpa using cv) (by simp) sub
 
-theorem make_rows [Finite G] [NeZero k] (B : Parts A) (q : Uniform A h k)
-    (hl : 4 * (h • A).card ≤ L) (chart : Chart B.E L) :
+private theorem make_rows_of_component [Finite G] [NeZero k] (B : Parts A)
+    (hl : 4 * (h • A).card ≤ L)
+    (rich : ∀ s ∈ h • A, ∃ W : Finset (Multiset G), k ≤ W.card ∧ ∀ u ∈ W,
+      u.card = h ∧ (∀ z ∈ u, z ∈ B.R) ∧ (component (h • A) B.E).r s u.sum) :
     Nonempty (Rows h k B.R B.E L) := by
   classical
   let U := Set.range (bag (h := h) (R := B.R))
@@ -202,7 +304,7 @@ theorem make_rows [Finite G] [NeZero k] (B : Parts A) (q : Uniform A h k)
     have ht := sum_mem_letters (s := bag v) (fun x hx => B.sub (bag_mem v _ hx))
     simpa [bag] using ht
   have ht (u : U) : ∃ g : Fin k → U, Function.Injective g ∧ ∀ j, f (g j) = f u := by
-    obtain ⟨W,hW,good⟩ := component_rich B q hl chart _ (mem u)
+    obtain ⟨W,hW,good⟩ := rich _ (mem u)
     let e := (Fintype.equivFinOfCardEq (Fintype.card_coe W)).symm
     let v (i : Fin k) := e (Fin.castLE hW i)
     let g (i : Fin k) : U := ⟨(v i).val,bag_range _ (good _ (v i).prop).1 (good _ (v i).prop).2.1⟩
@@ -228,6 +330,17 @@ theorem make_rows [Finite G] [NeZero k] (B : Parts A) (q : Uniform A h k)
   have t := (σ j).injective (show σ j (pack u) = σ j (pack v) from
     Subtype.ext ((key j u).symm.trans ((congrArg bag he).trans (key j v))))
   exact congrArg Subtype.val t
+
+theorem make_rows_of_no_ravel [Finite G] [NeZero k] (B : Parts A) (q : Uniform A h k)
+    (hl : 4 * (h • A).card ≤ L) (hn : A.card ≤ L)
+    (free : ∀ X ⊆ ball L B.E, ∀ Y ⊆ ball L B.E, ¬ Ravel X Y) :
+    Nonempty (Rows h k B.R B.E L) :=
+  make_rows_of_component B hl (component_rich B q hl hn free)
+
+theorem make_rows [Finite G] [NeZero k] (B : Parts A) (q : Uniform A h k)
+    (hl : 4 * (h • A).card ≤ L) (chart : Chart B.E L) :
+    Nonempty (Rows h k B.R B.E L) :=
+  make_rows_of_component B hl (component_rich_of_chart B q hl chart)
 
 end
 end Green27.M4.Trail.ManyFold

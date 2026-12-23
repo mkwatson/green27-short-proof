@@ -1,12 +1,11 @@
-✔ [3359/3542] Built SpotProgram.Exit (1.4s)
-✔ [3360/3542] Built SpotProgram.Incidence (1.2s)
-✔ [3361/3542] Built SpotProgram.Clusters (1.6s)
-✔ [3362/3542] Built SpotProgram.Slices (2.1s)
-✔ [3363/3542] Built SpotProgram.Statement (1.8s)
-✔ [3364/3542] Built SpotProgram.CappedSum (1.0s)
-✔ [3365/3542] Built SpotProgram.ColorPath (2.5s)
-✔ [3366/3542] Built SpotProgram.ScaleWindow (2.6s)
-⚠ [3367/3542] Built Staircase.TrailRank (2.1s)
+✔ [3248/3386] Built SpotProgram.Statement (2.2s)
+✔ [3360/3545] Built SpotProgram.Incidence (2.4s)
+✔ [3361/3545] Built SpotProgram.Exit (2.7s)
+✔ [3362/3545] Built SpotProgram.Clusters (2.7s)
+⚠ [3363/3545] Built HFold.Word (2.7s)
+warning: HFold/Word.lean: imports `Mathlib.Data.Multiset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: HFold/Word.lean: imports `Mathlib.Data.List.OfFn` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3364/3545] Built Staircase.TrailRank (3.7s)
 warning: Staircase/TrailRank.lean: imports `Mathlib.Data.Finset.Lattice.Union` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/TrailRank.lean: imports `Mathlib.Data.Real.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/TrailRank.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
@@ -14,49 +13,10 @@ warning: Staircase/TrailRank.lean: imports `Mathlib.Tactic.Ring` from package `m
 warning: Staircase/TrailRank.lean:2:0: 'Mathlib.Data.Real.Basic' has been deprecated: please replace this import by
 
 import Mathlib.Basic.Real.Basic
-⚠ [3368/3542] Built Staircase.CyclicEmbedding (2.2s)
-warning: Staircase/CyclicEmbedding.lean: imports `Mathlib.GroupTheory.SpecificGroups.Cyclic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/CyclicEmbedding.lean: imports `Mathlib.GroupTheory.Perm.Cycle.Type` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/CyclicEmbedding.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/CyclicEmbedding.lean:11:2: Try this:
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [3369/3542] Built Staircase.TrailPeak (2.7s)
-warning: Staircase/TrailPeak.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/TrailPeak.lean: imports `Mathlib.Data.Fintype.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/TrailPeak.lean: imports `Mathlib.Data.Real.Archimedean` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/TrailPeak.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/TrailPeak.lean:3:0: 'Mathlib.Data.Real.Archimedean' has been deprecated: please replace this import by
-
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-warning: Staircase/TrailPeak.lean:162:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-✔ [3370/3542] Built SpotProgram.ScoreNet (3.7s)
-⚠ [3371/3542] Built Staircase.Coordinates (2.8s)
-warning: Staircase/Coordinates.lean: imports `Mathlib.GroupTheory.FiniteAbelian.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/Coordinates.lean: imports `Mathlib.Algebra.Field.ZMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [3372/3542] Built Staircase.TrailScale (2.0s)
-warning: Staircase/TrailScale.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/TrailScale.lean: imports `Mathlib.Order.Filter.Ultrafilter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/TrailScale.lean: imports `Mathlib.Topology.Algebra.Order.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/TrailScale.lean: imports `Mathlib.Topology.Compactness.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/TrailScale.lean:61:4: Unused tactic linter: `change
-  Real.log (f i) / Real.log (s.m i) + Real.log (g i) / Real.log (s.m i) =
-    Real.log ((f i * g i : ℕ) : ℝ) / Real.log (s.m i)` does nothing.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-✔ [3373/3542] Built SpotProgram.SumCounts (3.8s)
-⚠ [3374/3542] Built CollisionWalk.Collision (3.3s)
+✔ [3365/3545] Built SpotProgram.ColorPath (6.1s)
+✔ [3366/3545] Built SpotProgram.Slices (6.2s)
+✔ [3367/3545] Built SpotProgram.SumCounts (7.4s)
+⚠ [3368/3545] Built CollisionWalk.Collision (6.3s)
 warning: CollisionWalk/Collision.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: CollisionWalk/Collision.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: CollisionWalk/Collision.lean:114:4: `simp` already closes the goal
@@ -65,48 +25,28 @@ Hint: Use `simp` instead of `simpa`:
   [apply] simp at hunit
 
 Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
-✔ [3375/3542] Built SpotProgram.ColorLists (2.3s)
-✔ [3376/3542] Built SpotProgram.Thick (3.1s)
-⚠ [3377/3542] Built ThreeReps.StaircaseCore (4.3s)
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.Int.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.Sym.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.Nat.Choose.Central` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Algebra.Group.Pointwise.Finset.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.Sym.Sym2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Algebra.BigOperators.Group.Multiset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [3378/3542] Built Staircase.M4Finite (3.2s)
+⚠ [3369/3545] Built Staircase.Coordinates (6.1s)
+warning: Staircase/Coordinates.lean: imports `Mathlib.GroupTheory.FiniteAbelian.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/Coordinates.lean: imports `Mathlib.Algebra.Field.ZMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3370/3545] Built SpotProgram.ScaleWindow (6.1s)
+✔ [3371/3545] Built SpotProgram.CappedSum (5.0s)
+⚠ [3372/3545] Built Staircase.CyclicEmbedding (5.9s)
+warning: Staircase/CyclicEmbedding.lean: imports `Mathlib.GroupTheory.SpecificGroups.Cyclic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/CyclicEmbedding.lean: imports `Mathlib.GroupTheory.Perm.Cycle.Type` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/CyclicEmbedding.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/CyclicEmbedding.lean:11:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+✔ [3373/3545] Built SpotProgram.Thick (5.8s)
+⚠ [3374/3545] Built Staircase.M4Finite (5.9s)
 warning: Staircase/M4Finite.lean: imports `Mathlib.Data.Fintype.Pigeonhole` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/M4Finite.lean: imports `Mathlib.Data.Fintype.Perm` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-✔ [3379/3542] Built SpotProgram.InverseWords (3.3s)
-⚠ [3380/3542] Built Staircase.TrailScore (2.3s)
-warning: Staircase/TrailScore.lean: imports `Mathlib.Data.Finset.BooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/TrailScore.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/TrailScore.lean:16:0: automatically included section variable(s) unused in theorem `Green27.M4.Trail.score_mono`:
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq ι] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Staircase/TrailScore.lean:34:8: automatically included section variable(s) unused in theorem `_private.Staircase.TrailScore.0.Green27.M4.Trail.score_eq_cond`:
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [DecidableEq ι] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Staircase/TrailScore.lean:117:17: This simp argument is unused:
-  union_assoc
-
-Hint: Omit it from the simp argument list.
-  [apply] simp only [union_comm, union_left_comm]
-
-Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [3381/3542] Built HFold.General (3.4s)
+⚠ [3375/3545] Built HFold.General (5.0s)
 warning: HFold/General.lean: imports `Mathlib.Data.Multiset.Replicate` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: HFold/General.lean: imports `Mathlib.Data.Fintype.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: HFold/General.lean: imports `Mathlib.Order.ConditionallyCompleteLattice.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
@@ -132,8 +72,49 @@ warning: HFold/General.lean:186:18: `dif_pos` has been deprecated: Use `dite_eq_
 
 Hint: Replace the deprecated name:
   d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-⚠ [3382/3542] Built SpotProgram.InverseSeed (3.9s)
-warning: SpotProgram/InverseSeed.lean:50:2: Try this:
+✔ [3376/3545] Built SpotProgram.ScoreNet (6.1s)
+✔ [3377/3545] Built SpotProgram.InverseWords (5.8s)
+✔ [3378/3545] Built SpotProgram.ShortDerivations (5.9s)
+⚠ [3379/3545] Built Staircase.TrailScale (6.5s)
+warning: Staircase/TrailScale.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Real` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailScale.lean: imports `Mathlib.Order.Filter.Ultrafilter.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailScale.lean: imports `Mathlib.Topology.Algebra.Order.Field` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailScale.lean: imports `Mathlib.Topology.Compactness.Compact` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailScale.lean:61:4: Unused tactic linter: `change
+  Real.log (f i) / Real.log (s.m i) + Real.log (g i) / Real.log (s.m i) =
+    Real.log ((f i * g i : ℕ) : ℝ) / Real.log (s.m i)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+⚠ [3380/3545] Built Staircase.TrailPeak (6.2s)
+warning: Staircase/TrailPeak.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailPeak.lean: imports `Mathlib.Data.Fintype.Prod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailPeak.lean: imports `Mathlib.Data.Real.Archimedean` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailPeak.lean: imports `Mathlib.Tactic.Linarith` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailPeak.lean:3:0: 'Mathlib.Data.Real.Archimedean' has been deprecated: please replace this import by
+
+import Mathlib.Algebra.Order.Archimedean.Real.Basic
+warning: Staircase/TrailPeak.lean:162:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+⚠ [3381/3545] Built ThreeReps.StaircaseCore (6.3s)
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.Int.Interval` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.Sym.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.Nat.Choose.Central` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Algebra.Group.Pointwise.Finset.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.ZMod.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.Finset.Powerset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Data.Sym.Sym2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Algebra.BigOperators.Group.Multiset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Tactic.Abel` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: ThreeReps/StaircaseCore.lean: imports `Mathlib.Tactic.FieldSimp` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+⚠ [3382/3545] Built SpotProgram.InverseSeed (6.1s)
+warning: SpotProgram/InverseSeed.lean:50:2: Try this: 
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -141,7 +122,7 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: SpotProgram/InverseSeed.lean:64:2: Try this:
+warning: SpotProgram/InverseSeed.lean:64:2: Try this: 
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -149,19 +130,43 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-✔ [3383/3542] Built SpotProgram.ShortDerivations (3.9s)
-✔ [3384/3542] Built SpotProgram.Readiness (2.6s)
-✔ [3385/3542] Built CollisionWalk.CollisionLocal (2.5s)
-✔ [3386/3542] Built SpotProgram.Net (3.1s)
-⚠ [3387/3542] Built Staircase.Support (3.1s)
+✔ [3383/3545] Built SpotProgram.ColorLists (3.0s)
+⚠ [3384/3545] Built Staircase.TrailScore (5.5s)
+warning: Staircase/TrailScore.lean: imports `Mathlib.Data.Finset.BooleanAlgebra` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailScore.lean: imports `Mathlib.Data.Finset.Card` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+warning: Staircase/TrailScore.lean:16:0: automatically included section variable(s) unused in theorem `Green27.M4.Trail.score_mono`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Staircase/TrailScore.lean:34:8: automatically included section variable(s) unused in theorem `_private.Staircase.TrailScore.0.Green27.M4.Trail.score_eq_cond`:
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: Staircase/TrailScore.lean:117:17: This simp argument is unused:
+  union_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [union_comm, union_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+✔ [3385/3545] Built SpotProgram.Readiness (3.0s)
+✔ [3386/3545] Built CollisionWalk.CollisionLocal (3.5s)
+✔ [3387/3545] Built SpotProgram.Deduction (4.2s)
+✔ [3388/3545] Built SpotProgram.Net (4.4s)
+⚠ [3389/3545] Built Staircase.Support (4.6s)
 warning: Staircase/Support.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/Support.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/Support.lean: imports `Mathlib.Algebra.Field.ZMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/Support.lean: imports `Mathlib.Data.Sym.Sym2` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/Support.lean: imports `Mathlib.Tactic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-✔ [3388/3542] Built SpotProgram.ColorBatch (2.3s)
-✔ [3389/3542] Built SpotProgram.SmallCost (4.3s)
-⚠ [3390/3542] Built CollisionWalk.Sampling (3.3s)
+✔ [3390/3545] Built Staircase.PartitionCount (4.5s)
+✔ [3391/3545] Built SpotProgram.InverseFrame (4.7s)
+✔ [3392/3545] Built SpotProgram.InverseAxis (4.9s)
+⚠ [3393/3545] Built CollisionWalk.Sampling (5.4s)
 warning: CollisionWalk/Sampling.lean: imports `Mathlib.Algebra.Group.Pointwise.Finset.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: CollisionWalk/Sampling.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Sigma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: CollisionWalk/Sampling.lean: imports `Mathlib.Algebra.BigOperators.GroupWithZero.Action` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
@@ -204,28 +209,22 @@ Hint: Omit it from the simp argument list.
   [apply] simp only [sum_ite_eq', mem_univ, sum_mul, ite_mul, zero_mul]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [3391/3542] Built Staircase.TrailPeakEnd (2.1s)
-✔ [3392/3542] Built Staircase.PartitionCount (3.3s)
-✔ [3393/3542] Built SpotProgram.InverseFrame (3.5s)
-✔ [3394/3542] Built ThreeReps.Staircase (3.7s)
-✔ [3395/3542] Built SpotProgram.InverseAxis (3.1s)
-✔ [3396/3542] Built SpotProgram.Deduction (3.1s)
-✔ [3397/3542] Built SpotProgram.ColorSelect (1.0s)
-✔ [3398/3542] Built Staircase.GroupExits (3.7s)
-✔ [3399/3542] Built SpotProgram.NetCover (3.1s)
-✔ [3400/3542] Built Staircase.M4Iteration (3.3s)
-✔ [3401/3542] Built HFold.Moments (2.9s)
-✔ [3402/3542] Built HFold.Blocks (3.3s)
-✔ [3403/3542] Built SpotProgram.ColorRows (1.9s)
-✔ [3404/3542] Built ThreeReps (2.2s)
-✔ [3406/3542] Built CollisionWalk.Flow (3.6s)
-✔ [3407/3542] Built SpotProgram.InverseLayout (2.5s)
-✔ [3408/3542] Built SpotProgram.InverseColumns (2.5s)
-✔ [3409/3542] Built Staircase.StrictPairs (2.8s)
-✔ [3410/3542] Built HFold.Table (4.3s)
-✔ [3411/3542] Built SpotProgram.Saturation (2.7s)
-✔ [3412/3542] Built SpotProgram.NetThin (2.3s)
-⚠ [3413/3542] Built HFold.Bound (7.0s)
+✔ [3394/3545] Built Staircase.GroupExits (5.5s)
+✔ [3395/3545] Built SpotProgram.SmallCost (5.8s)
+✔ [3396/3545] Built ThreeReps.Staircase (5.6s)
+✔ [3397/3545] Built SpotProgram.ColorBatch (3.7s)
+✔ [3398/3545] Built Staircase.TrailPeakEnd (3.7s)
+✔ [3399/3545] Built SpotProgram.ColorSelect (2.7s)
+✔ [3400/3545] Built HFold.Blocks (4.7s)
+✔ [3401/3545] Built SpotProgram.InverseLayout (4.6s)
+✔ [3402/3545] Built ThreeReps (3.3s)
+✔ [3404/3545] Built SpotProgram.NetCover (4.9s)
+✔ [3405/3545] Built HFold.Moments (3.9s)
+✔ [3406/3545] Built SpotProgram.InverseColumns (4.7s)
+✔ [3407/3545] Built SpotProgram.Saturation (5.0s)
+✔ [3408/3545] Built Staircase.StrictPairs (4.6s)
+✔ [3409/3545] Built Staircase.M4Iteration (5.2s)
+⚠ [3410/3545] Built HFold.Bound (9.6s)
 warning: HFold/Bound.lean: imports `Mathlib.Algebra.Field.ZMod` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: HFold/Bound.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: HFold/Bound.lean: imports `Mathlib.Data.Finset.Sym` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
@@ -237,7 +236,7 @@ warning: HFold/Bound.lean: imports `Mathlib.Tactic.Linarith` from package `mathl
 warning: HFold/Bound.lean: imports `Mathlib.Tactic.LinearCombination` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: HFold/Bound.lean: imports `Mathlib.Tactic.Positivity` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: HFold/Bound.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: HFold/Bound.lean:303:2: Try this:
+warning: HFold/Bound.lean:303:2: Try this: 
   haveI̵
 
 The goal is a proposition, so `have` is preferred over `haveI`.
@@ -245,9 +244,17 @@ The difference between `have` and `haveI` is that `haveI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [3414/3542] Built Staircase.Chart (3.8s)
+✔ [3411/3545] Built HFold.Table (5.6s)
+✔ [3412/3545] Built CollisionWalk.Flow (4.8s)
+⚠ [3413/3545] Built Staircase.Chart (5.3s)
 warning: Staircase/Chart.lean: imports `Mathlib.Logic.Equiv.Fin.Basic` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [3415/3542] Built HFold.Spread (3.1s)
+✔ [3414/3545] Built SpotProgram.ColorRows (2.3s)
+✔ [3415/3545] Built SpotProgram.NetThin (4.5s)
+✔ [3416/3545] Built SpotProgram.InverseOuter (4.6s)
+✔ [3417/3545] Built Staircase.PartitionStaircase (4.7s)
+✔ [3418/3545] Built Staircase.RichCore (4.6s)
+✔ [3419/3545] Built HFold.Insertion (3.9s)
+⚠ [3420/3545] Built HFold.Spread (4.8s)
 warning: HFold/Spread.lean:47:0: automatically included section variable(s) unused in theorem `HFold.agree`:
   [Fintype ι]
   [DecidableEq J]
@@ -255,13 +262,12 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype ι] [DecidableEq J] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [3416/3542] Built HFold.Insertion (2.5s)
-✔ [3417/3542] Built SpotProgram.Radius (2.6s)
-✔ [3418/3542] Built SpotProgram.ColorSplit (2.5s)
-✔ [3419/3542] Built SpotProgram.InverseOuter (2.5s)
-✔ [3420/3542] Built Staircase.PartitionStaircase (2.6s)
-✔ [3421/3542] Built Staircase.RichCore (2.8s)
-⚠ [3422/3542] Built CollisionWalk.ExactMoves (3.3s)
+✔ [3421/3545] Built SpotProgram.Partners (4.8s)
+✔ [3422/3545] Built SpotProgram.ColorSplit (2.0s)
+✔ [3423/3545] Built Staircase.M4Slots (4.4s)
+✔ [3424/3545] Built SpotProgram.Radius (3.2s)
+✔ [3425/3545] Built HFold.Density (4.6s)
+⚠ [3426/3545] Built CollisionWalk.ExactMoves (4.5s)
 warning: CollisionWalk/ExactMoves.lean:59:8: automatically included section variable(s) unused in theorem `_private.CollisionWalk.ExactMoves.0.Green27.Walk.Route.residual`:
   [Fintype Ω]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -271,49 +277,30 @@ Note: This linter can be disabled with `set_option linter.unusedSectionVars fals
 warning: CollisionWalk/ExactMoves.lean:162:8: Unused tactic linter: `change _ = _` does nothing.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-✔ [3423/3542] Built SpotProgram.Partners (2.6s)
-✔ [3424/3542] Built Staircase.M4Slots (3.4s)
-✔ [3425/3542] Built HFold.Density (3.2s)
-✔ [3426/3542] Built SpotProgram.ColorScale (1.4s)
-✔ [3427/3542] Built SpotProgram.NetTable (2.9s)
-✔ [3428/3542] Built SpotProgram.RadiusPair (1.9s)
-✔ [3429/3542] Built Staircase.Quota (2.3s)
-✔ [3430/3542] Built Staircase.M4Cover (2.1s)
-✔ [3431/3542] Built SpotProgram.Residual (1.0s)
-✔ [3432/3542] Built SpotProgram.Steps (2.6s)
-✔ [3433/3542] Built SpotProgram.ColorCost (2.4s)
-✔ [3434/3542] Built SpotProgram.RadiusStep (2.2s)
-✔ [3435/3542] Built SpotProgram.ShiftNet (2.3s)
-✔ [3436/3542] Built HFold.DenseBlocks (3.1s)
-✔ [3437/3542] Built Staircase.M4Pairs (2.0s)
-✔ [3438/3542] Built Staircase.M4Padding (2.5s)
-✔ [3439/3542] Built Staircase.Pattern (2.6s)
-✔ [3440/3542] Built SpotProgram.RadiusRun (1.7s)
-✔ [3441/3542] Built SpotProgram.Extension (2.5s)
-✔ [3442/3542] Built SpotProgram.BuildLayout (2.1s)
-✔ [3443/3542] Built Staircase.CollisionFour (1.0s)
-⚠ [3444/3542] Built HFold.Direction (3.0s)
-warning: HFold/Direction.lean:16:0: automatically included section variable(s) unused in theorem `HFold.word_spec`:
-  [Fintype ι]
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [DecidableEq ι] in theorem ...
+✔ [3427/3545] Built SpotProgram.ColorScale (1.7s)
+✔ [3428/3545] Built SpotProgram.RadiusPair (2.3s)
+✔ [3429/3545] Built Staircase.Quota (3.0s)
+✔ [3430/3545] Built SpotProgram.NetTable (3.3s)
+✔ [3431/3545] Built Staircase.M4Cover (2.7s)
+✔ [3432/3545] Built SpotProgram.Steps (3.3s)
+✔ [3433/3545] Built SpotProgram.Residual (2.4s)
+✔ [3434/3545] Built HFold.DenseBlocks (3.0s)
+⚠ [3435/3545] Built SpotProgram.ColorCost (2.9s)
+warning: SpotProgram/ColorCost.lean:164:46: Variable name `hz` is not explicitly referenced.
 
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: HFold/Direction.lean:26:0: automatically included section variable(s) unused in theorem `HFold.words`:
-  [Fintype W]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype W] in theorem ...
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hz
 
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: HFold/Direction.lean:34:0: automatically included section variable(s) unused in theorem `HFold.word_value`:
-  [Fintype ι]
-  [DecidableEq ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] [DecidableEq ι] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: HFold/Direction.lean:38:0: automatically included section variable(s) unused in theorem `HFold.pad_value`:
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✔ [3436/3545] Built SpotProgram.RadiusStep (2.6s)
+✔ [3437/3545] Built SpotProgram.ShiftNet (2.7s)
+✔ [3438/3545] Built Staircase.M4Pairs (2.6s)
+✔ [3439/3545] Built Staircase.M4Padding (3.1s)
+✔ [3440/3545] Built Staircase.Pattern (3.4s)
+✔ [3441/3545] Built SpotProgram.Extension (3.9s)
+✔ [3442/3545] Built SpotProgram.RadiusRun (2.1s)
+⚠ [3443/3545] Built HFold.Direction (3.7s)
+warning: HFold/Direction.lean:14:0: automatically included section variable(s) unused in theorem `HFold.words`:
   [Fintype W]
   [Fintype ι]
   [DecidableEq ι]
@@ -321,13 +308,31 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype W] [Fintype ι] [DecidableEq ι] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [3445/3542] Built SpotProgram.RadiusDescend (1.8s)
-✔ [3446/3542] Built Staircase.M4Blocks (2.8s)
-✔ [3447/3542] Built HFold.GroupExits (3.6s)
-✔ [3448/3542] Built Staircase.Optimum (2.8s)
-✔ [3449/3542] Built SpotProgram.Bridge (2.8s)
-✔ [3450/3542] Built SpotProgram.ShiftRadii (2.2s)
-⚠ [3451/3542] Built HFold.Round (2.9s)
+warning: HFold/Direction.lean:22:0: automatically included section variable(s) unused in theorem `HFold.word_value`:
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+warning: HFold/Direction.lean:26:0: automatically included section variable(s) unused in theorem `HFold.pad_value`:
+  [Fintype W]
+  [Fintype ι]
+  [DecidableEq ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype W] [Fintype ι] [DecidableEq ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3444/3545] Built Staircase.CollisionFour (2.6s)
+✔ [3445/3545] Built SpotProgram.BuildLayout (2.7s)
+✔ [3446/3545] Built Staircase.M4Blocks (3.0s)
+✔ [3447/3545] Built Staircase.Optimum (3.4s)
+✔ [3448/3545] Built SpotProgram.RadiusDescend (2.2s)
+✔ [3449/3545] Built HFold.GroupExits (5.3s)
+✔ [3450/3545] Built SpotProgram.Bridge (3.6s)
+✔ [3451/3545] Built SpotProgram.ShiftRadii (2.6s)
+✔ [3452/3545] Built Staircase.M4Digits (3.1s)
+⚠ [3453/3545] Built HFold.Round (4.9s)
 warning: HFold/Round.lean:14:0: automatically included section variable(s) unused in theorem `HFold.fiber_bound`:
   [Fintype ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -340,41 +345,24 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype ι] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [3452/3542] Built Staircase.M4Digits (2.5s)
-✔ [3453/3542] Built SpotProgram.Capped (2.7s)
-✔ [3454/3542] Built SpotProgram.RadiusCost (2.1s)
-✔ [3455/3542] Built Staircase.M4Merge (2.3s)
-✔ [3456/3542] Built HFold.Merge (2.7s)
-✔ [3457/3542] Built SpotProgram.Joint (2.4s)
-✔ [3458/3542] Built SpotProgram.Cheap (2.4s)
-✔ [3459/3542] Built SpotProgram.Compression (3.3s)
-✔ [3460/3542] Built Staircase.M4Small (2.8s)
-⚠ [3461/3542] Built HFold.Sample (2.9s)
+✔ [3454/3545] Built Staircase.M4Merge (3.4s)
+✔ [3455/3545] Built SpotProgram.RadiusCost (3.9s)
+✔ [3456/3545] Built SpotProgram.Capped (5.8s)
+✔ [3457/3545] Built HFold.Merge (3.6s)
+✔ [3458/3545] Built SpotProgram.Cheap (3.0s)
+✔ [3459/3545] Built SpotProgram.Joint (3.1s)
+✔ [3460/3545] Built Staircase.M4Small (3.7s)
+✔ [3461/3545] Built SpotProgram.Compression (3.0s)
+⚠ [3462/3545] Built HFold.Sample (3.7s)
 warning: HFold/Sample.lean:31:0: automatically included section variable(s) unused in theorem `HFold.density_zero`:
   [DecidableEq J]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
   omit [DecidableEq J] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [3462/3542] Built SpotProgram.Blocks (2.4s)
-✔ [3463/3542] Built SpotProgram.ColorStage (2.3s)
-✔ [3464/3542] Built Staircase.M4Cost (3.1s)
-⚠ [3465/3542] Built HFold.Box (2.0s)
-warning: HFold/Box.lean:52:2: Try this:
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-warning: HFold/Box.lean:74:0: automatically included section variable(s) unused in theorem `HFold.split_rows`:
-  [Fintype ι]
-consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype ι] in theorem ...
-
-Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [3466/3542] Built HFold.Projection (3.1s)
+✔ [3463/3545] Built SpotProgram.ColorStage (2.8s)
+✔ [3464/3545] Built SpotProgram.Blocks (3.0s)
+⚠ [3465/3545] Built HFold.Projection (4.2s)
 warning: HFold/Projection.lean:8:0: automatically included section variable(s) unused in theorem `HFold.all_words`:
   [Fintype ι]
   [DecidableEq ι]
@@ -384,8 +372,9 @@ consider restructuring your `variable` declarations so that the variables are no
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 warning: HFold/Projection.lean:21:0: automatically included section variable(s) unused in theorem `HFold.words_bound`:
   [Fintype W]
+  [DecidableEq ι]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
-  omit [Fintype W] in theorem ...
+  omit [Fintype W] [DecidableEq ι] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
 warning: HFold/Projection.lean:58:0: automatically included section variable(s) unused in theorem `HFold.fixed_prefix`:
@@ -412,20 +401,27 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hdr
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [3467/3542] Built SpotProgram.Rays (3.1s)
-⚠ [3468/3542] Built SpotProgram.ColorProfile (3.1s)
-warning: SpotProgram/ColorProfile.lean:125:39: exponent 1288 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
-✔ [3469/3542] Built Staircase.M4Tables (2.7s)
-✔ [3470/3542] Built Staircase.CollisionDigits (2.8s)
-⚠ [3471/3542] Built Staircase.WalkBasis (3.1s)
-warning: Staircase/WalkBasis.lean:47:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
-If you'd rather continue using `push_neg` in your project, you can implement it as follows:
-```
-open Lean.Parser.Tactic in
-macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
-  `(tactic| push $cfg:optConfig Not $[$loc]?)
-```
-⚠ [3472/3542] Built HFold.Peel (2.9s)
+⚠ [3466/3545] Built HFold.Box (4.2s)
+warning: HFold/Box.lean:52:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+warning: HFold/Box.lean:74:0: automatically included section variable(s) unused in theorem `HFold.split_rows`:
+  [Fintype ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+✔ [3467/3545] Built Staircase.M4Cost (4.7s)
+✔ [3468/3545] Built SpotProgram.ColorProfile (3.2s)
+✔ [3469/3545] Built SpotProgram.Rays (3.6s)
+✔ [3470/3545] Built Staircase.M4Tables (3.4s)
+✔ [3471/3545] Built Staircase.CollisionDigits (3.6s)
+⚠ [3472/3545] Built HFold.Peel (3.7s)
 warning: HFold/Peel.lean:40:0: automatically included section variable(s) unused in theorem `HFold.peel`:
   [Fintype W]
   [Fintype ι]
@@ -433,30 +429,29 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype W] [Fintype ι] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [3473/3542] Built SpotProgram.Square (2.5s)
-✔ [3474/3542] Built Staircase.BallChart (4.2s)
-⚠ [3475/3542] Built SpotProgram.PrimeLower (2.9s)
-warning: SpotProgram/PrimeLower.lean:55:2: exponent 159104 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
-warning: SpotProgram/PrimeLower.lean:42:11: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+✔ [3473/3545] Built SpotProgram.Square (3.1s)
+⚠ [3474/3545] Built Staircase.WalkBasis (4.5s)
+warning: Staircase/WalkBasis.lean:47:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+✔ [3475/3545] Built CollisionWalk.PairGrowth (3.9s)
+⚠ [3476/3545] Built Staircase.RectangleWidth (4.2s)
+warning: Staircase/RectangleWidth.lean:46:2: exponent 159104 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+warning: Staircase/RectangleWidth.lean:33:11: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: SpotProgram/PrimeLower.lean:42:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+warning: Staircase/RectangleWidth.lean:33:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-warning: SpotProgram/PrimeLower.lean:175:2: Try this:
-  haveI̵
-
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-✔ [3476/3542] Built CollisionWalk.PairGrowth (2.8s)
-✔ [3477/3542] Built SpotProgram.Gaps (3.6s)
-✔ [3478/3542] Built Staircase.M4High (2.0s)
-✔ [3479/3542] Built SpotProgram.ColorFinish (1.6s)
-✔ [3480/3542] Built SpotProgram.SharpProfile (2.4s)
-⚠ [3481/3542] Built HFold.Heavy (3.3s)
+✔ [3477/3545] Built Staircase.BallChart (4.0s)
+✔ [3478/3545] Built SpotProgram.Gaps (4.4s)
+✔ [3479/3545] Built Staircase.M4High (3.5s)
+✔ [3480/3545] Built SpotProgram.SharpProfile (3.6s)
+⚠ [3481/3545] Built HFold.Heavy (4.0s)
 warning: HFold/Heavy.lean:32:0: automatically included section variable(s) unused in theorem `HFold.Rows.sizeI`:
   [Fintype W]
   [Fintype ι]
@@ -475,9 +470,9 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype W] [Fintype ι] [DecidableEq ι] [DecidableEq G] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [3482/3542] Built SpotProgram.Progressions (2.2s)
-✔ [3483/3542] Built Staircase.TrailTables (3.5s)
-⚠ [3484/3542] Built Staircase.TrailCover (4.7s)
+✔ [3482/3545] Built SpotProgram.Progressions (3.7s)
+✔ [3483/3545] Built Staircase.TrailTables (5.1s)
+⚠ [3484/3545] Built Staircase.TrailCover (5.8s)
 warning: Staircase/TrailCover.lean:54:8: automatically included section variable(s) unused in theorem `_private.Staircase.TrailCover.0.Green27.M4.Trail.stateWeight_sum`:
   [Nonempty Ω]
   [AddCommGroup G]
@@ -514,7 +509,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype Ω] [Nonempty Ω] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-warning: Staircase/TrailCover.lean:292:4: Try this:
+warning: Staircase/TrailCover.lean:292:4: Try this: 
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -549,12 +544,12 @@ Hint: Omit it from the simp argument list.
   [apply] simp [μ, Law.iid, hp, Many.Lists, Finset.prod_const, Fintype.card_fun, Nat.cast_pow]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [3485/3542] Built SpotProgram.InverseGrid (2.3s)
-✔ [3486/3542] Built Staircase.M4Scores (3.6s)
-⚠ [3487/3542] Built CollisionWalk.PopularDimension (3.8s)
+✔ [3485/3545] Built SpotProgram.InverseGrid (2.0s)
+✔ [3486/3545] Built Staircase.M4Scores (4.3s)
+⚠ [3487/3545] Built CollisionWalk.PopularDimension (4.6s)
 warning: CollisionWalk/PopularDimension.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: CollisionWalk/PopularDimension.lean: imports `Mathlib.Combinatorics.Additive.Dissociation` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [3488/3542] Built HFold.Light (3.7s)
+⚠ [3488/3545] Built HFold.Light (4.4s)
 warning: HFold/Light.lean:31:0: automatically included section variable(s) unused in theorem `HFold.total_in`:
   [Fintype ι]
   [DecidableEq ι]
@@ -568,8 +563,8 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype W] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [3489/3542] Built SpotProgram.InverseProjection (2.4s)
-⚠ [3490/3542] Built Staircase.TrailMultiplicity (2.6s)
+✔ [3489/3545] Built SpotProgram.InverseProjection (2.9s)
+⚠ [3490/3545] Built Staircase.TrailMultiplicity (4.5s)
 warning: Staircase/TrailMultiplicity.lean:27:22: This simp argument is unused:
   nsmul_eq_mul
 
@@ -577,7 +572,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [3491/3542] Built Staircase.TrailRegular (3.1s)
+⚠ [3491/3545] Built Staircase.TrailRegular (4.6s)
 warning: Staircase/TrailRegular.lean: imports `Mathlib.Analysis.SpecialFunctions.Log.Base` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/TrailRegular.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/TrailRegular.lean:13:5: Variable name `hm` is not explicitly referenced.
@@ -593,7 +588,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp [Fintype.card_fin]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-⚠ [3492/3542] Built HFold.Normalize (2.9s)
+⚠ [3492/3545] Built HFold.Normalize (3.8s)
 warning: HFold/Normalize.lean:17:0: automatically included section variable(s) unused in theorem `HFold.rows_of_table`:
   [Fintype W]
   [DecidableEq G]
@@ -607,8 +602,8 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype ι] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [3493/3542] Built SpotProgram.InverseBoth (2.8s)
-⚠ [3494/3542] Built Staircase.TrailProjection (2.8s)
+✔ [3493/3545] Built SpotProgram.InverseBoth (3.4s)
+⚠ [3494/3545] Built Staircase.TrailProjection (3.5s)
 warning: Staircase/TrailProjection.lean: imports `Mathlib.Algebra.Order.BigOperators.Ring.Finset` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/TrailProjection.lean:14:0: automatically included section variable(s) unused in theorem `Green27.M4.Trail.proj_eq`:
   [Fintype I]
@@ -617,7 +612,7 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Fintype I] [DecidableEq A] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [3495/3542] Built Staircase.TrailJoin (2.9s)
+⚠ [3495/3545] Built Staircase.TrailJoin (3.7s)
 warning: Staircase/TrailJoin.lean: imports `Mathlib.Algebra.BigOperators.Group.Finset.Sigma` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/TrailJoin.lean: imports `Mathlib.Tactic.Ring` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/TrailJoin.lean:42:22: This simp argument is unused:
@@ -641,8 +636,8 @@ Hint: Omit it from the simp argument list.
   [apply] simp
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-✔ [3496/3542] Built Staircase.TrailNormalize (2.9s)
-⚠ [3497/3542] Built HFold.Reduce (2.9s)
+✔ [3496/3545] Built Staircase.TrailNormalize (3.7s)
+⚠ [3497/3545] Built HFold.Reduce (3.7s)
 warning: HFold/Reduce.lean:11:0: automatically included section variable(s) unused in theorem `HFold.Links.lift`:
   [Fintype ι]
   [DecidableEq ι]
@@ -657,15 +652,14 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
 info: HFold/Reduce.lean:77:0: 'HFold.link_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-✔ [3498/3542] Built SpotProgram.Inverse (2.4s)
-⚠ [3499/3542] Built Staircase.TrailIteration (9.1s)
+⚠ [3498/3545] Built Staircase.TrailIteration (10s)
 warning: Staircase/TrailIteration.lean:128:34: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: Staircase/TrailIteration.lean:128:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [3500/3542] Built Staircase.TrailTripleBounds (2.7s)
+⚠ [3499/3545] Built Staircase.TrailTripleBounds (3.5s)
 warning: Staircase/TrailTripleBounds.lean:60:16: This simp argument is unused:
   nsmul_eq_mul
 
@@ -679,10 +673,9 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: Staircase/TrailTripleBounds.lean:92:36: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-✔ [3501/3542] Built Staircase.TrailModel (2.7s)
-✔ [3502/3542] Built SpotProgram (1.0s)
-⚠ [3504/3542] Built HFold.BlockStep (3.2s)
-warning: HFold/BlockStep.lean:80:2: Try this:
+✔ [3500/3545] Built Staircase.TrailModel (3.5s)
+⚠ [3501/3545] Built HFold.BlockStep (4.0s)
+warning: HFold/BlockStep.lean:80:2: Try this: 
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -696,10 +689,11 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _hL
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-✔ [3505/3542] Built Staircase.TrailLinks (2.7s)
-⚠ [3506/3542] Built Staircase.TrailLimit (3.7s)
+✔ [3502/3545] Built Staircase.TrailLinks (3.5s)
+✔ [3503/3545] Built Staircase.TrailDense (4.2s)
+⚠ [3504/3545] Built Staircase.TrailLimit (6.9s)
 warning: Staircase/TrailLimit.lean: imports `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: Staircase/TrailLimit.lean:88:2: Try this:
+warning: Staircase/TrailLimit.lean:88:2: Try this: 
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -707,11 +701,16 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-✔ [3507/3542] Built Staircase.TrailDense (2.8s)
-✔ [3508/3542] Built Staircase.TrailFrame (2.9s)
-✔ [3509/3542] Built HFold.Iteration (3.4s)
-✔ [3510/3542] Built Staircase.TrailStaircase (2.0s)
-⚠ [3511/3542] Built Staircase.TrailUniform (4.3s)
+⚠ [3505/3545] Built Staircase.SparseIteration (10s)
+warning: Staircase/SparseIteration.lean:54:34: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Staircase/SparseIteration.lean:54:34: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3506/3545] Built HFold.Iteration (6.9s)
+✔ [3507/3545] Built Staircase.TrailFrame (7.5s)
+⚠ [3508/3545] Built Staircase.TrailUniform (10s)
 warning: Staircase/TrailUniform.lean:58:8: automatically included section variable(s) unused in theorem `_private.Staircase.TrailUniform.0.Green27.M4.Trail.UniformCounts.spread`:
   [AddCommGroup G]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -731,7 +730,8 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: Staircase/TrailUniform.lean:195:11: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [3512/3542] Built Staircase.TrailCancel (2.0s)
+✔ [3509/3545] Built HFold.Generators (4.1s)
+⚠ [3510/3545] Built Staircase.TrailCancel (3.7s)
 warning: Staircase/TrailCancel.lean: imports `Mathlib.Data.Finset.Sum` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/TrailCancel.lean: imports `Mathlib.Data.Fintype.BigOperators` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
 warning: Staircase/TrailCancel.lean:20:0: automatically included section variable(s) unused in theorem `Green27.M4.Trail.Cancel.keep_disjoint`:
@@ -754,29 +754,24 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [DecidableEq N] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-✔ [3513/3542] Built Staircase.TrailSquare (3.2s)
-✔ [3514/3542] Built HFold.Generators (2.8s)
-⚠ [3515/3542] Built CollisionWalk.Order (2.8s)
-warning: CollisionWalk/Order.lean:78:2: Try this:
-  letI̵
-
-The goal is a proposition, so `let` is preferred over `letI`.
-The difference between `let` and `letI` is that `letI` inlines the value.
-But this is not relevant for proofs because of proof irrelevance.
-
-Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-✔ [3516/3542] Built Staircase.ManyTables (3.5s)
-✔ [3517/3542] Built Staircase.TrailTransfer (4.4s)
-✔ [3518/3542] Built Staircase.TrailDouble (2.8s)
-⚠ [3519/3542] Built Staircase.TrailCost (2.0s)
+✔ [3511/3545] Built Staircase.TrailSquare (3.9s)
+✔ [3512/3545] Built Staircase.TrailDouble (3.5s)
+⚠ [3513/3545] Built Staircase.TrailCost (3.0s)
 warning: Staircase/TrailCost.lean:61:33: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: Staircase/TrailCost.lean:61:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [3520/3542] Built Staircase.TrailFinish (2.0s)
-warning: Staircase/TrailFinish.lean:28:2: Try this:
+⚠ [3514/3545] Built Staircase.ManyTables (4.7s)
+warning: Staircase/ManyTables.lean:28:0: automatically included section variable(s) unused in theorem `Green27.M4.Trail.ManyFold.bag_range`:
+  [DecidableEq G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+⚠ [3515/3545] Built Staircase.TrailFinish (3.0s)
+warning: Staircase/TrailFinish.lean:28:2: Try this: 
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -784,9 +779,10 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [3521/3542] Built HFold.CappedSums (4.4s)
+✔ [3516/3545] Built Staircase.TrailTransfer (5.5s)
+⚠ [3517/3545] Built HFold.CappedSums (5.6s)
 warning: HFold/CappedSums.lean: imports `Mathlib.Analysis.Complex.ExponentialBounds` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-warning: HFold/CappedSums.lean:103:2: Try this:
+warning: HFold/CappedSums.lean:103:2: Try this: 
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -800,30 +796,37 @@ consider restructuring your `variable` declarations so that the variables are no
   omit [Finite G] in theorem ...
 
 Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
-⚠ [3522/3542] Built CollisionWalk.DistinctPairs (4.2s)
-warning: CollisionWalk/DistinctPairs.lean:52:5: Variable name `hU` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hU
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-warning: CollisionWalk/DistinctPairs.lean:52:18: Variable name `hV` is not explicitly referenced.
-
-Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
-  [apply] _hV
-
-Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [3523/3542] Built Staircase.TrailProduct (3.5s)
+⚠ [3518/3545] Built Staircase.TrailProduct (4.3s)
 warning: Staircase/TrailProduct.lean: imports `Mathlib.Algebra.BigOperators.Option` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
-⚠ [3524/3542] Built Staircase.TrailToSquare (3.7s)
+⚠ [3519/3545] Built Staircase.TrailToSquare (4.5s)
 warning: Staircase/TrailToSquare.lean:121:21: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: Staircase/TrailToSquare.lean:121:21: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [3525/3542] Built HFold.Lower (2.9s)
-warning: HFold/Lower.lean:29:2: Try this:
+✔ [3520/3545] Built Staircase.TrailMatches (6.0s)
+⚠ [3521/3545] Built Staircase.TrailProduce (4.1s)
+warning: Staircase/TrailProduce.lean:71:33: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: Staircase/TrailProduce.lean:71:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+✔ [3522/3545] Built Staircase.ManyRank (4.2s)
+✔ [3523/3545] Built Staircase.ManyPeak (4.3s)
+✔ [3524/3545] Built Staircase.ManyPower (4.7s)
+✔ [3525/3545] Built Staircase.ManyFinish (4.0s)
+✔ [3526/3545] Built Staircase.ManyLower (4.5s)
+✔ [3527/3545] Built Staircase.ManyLaw (3.8s)
+⚠ [3528/3545] Built SpotProgram.PrimeLower (3.9s)
+warning: SpotProgram/PrimeLower.lean: imports `Mathlib.Algebra.Group.TransferInstance` from package `mathlib`, which is designed for use with the module system; consider adding `module` to the start of this file
+✔ [3529/3545] Built SpotProgram.ColorFinish (3.4s)
+✔ [3530/3545] Built SpotProgram.Inverse (3.8s)
+✔ [3531/3545] Built Staircase.TrailStaircase (3.9s)
+✔ [3532/3545] Built SpotProgram (3.2s)
+⚠ [3534/3545] Built HFold.Lower (3.7s)
+warning: HFold/Lower.lean:29:2: Try this: 
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -838,7 +841,7 @@ Hint: Omit it from the simp argument list.
   [apply] simp [hp.minFac_eq]
 
 Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
-warning: HFold/Lower.lean:51:2: Try this:
+warning: HFold/Lower.lean:51:2: Try this: 
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -846,18 +849,8 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-✔ [3526/3542] Built Staircase.TrailMatches (5.3s)
-⚠ [3527/3542] Built Staircase.TrailProduce (3.3s)
-warning: Staircase/TrailProduce.lean:71:33: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
-
-Note: This linter can be disabled with `set_option linter.unusedTactic false`
-warning: Staircase/TrailProduce.lean:71:33: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
-
-Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-✔ [3528/3542] Built Staircase.ManyRank (3.3s)
-✔ [3529/3542] Built HFold (2.6s)
-⚠ [3531/3542] Built Staircase.TrailMain (2.0s)
-warning: Staircase/TrailMain.lean:30:2: Try this:
+⚠ [3535/3545] Built CollisionWalk.Order (3.6s)
+warning: CollisionWalk/Order.lean:78:2: Try this: 
   letI̵
 
 The goal is a proposition, so `let` is preferred over `letI`.
@@ -865,21 +858,31 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-✔ [3532/3542] Built Staircase.ManyPeak (3.5s)
-✔ [3533/3542] Built Staircase.ManyPower (3.0s)
-✔ [3534/3542] Built Staircase.GroupStaircase (2.8s)
-⚠ [3535/3542] Built CollisionWalk.Four (3.2s)
-warning: CollisionWalk/Four.lean:65:2: Try this:
-  haveI̵
+✔ [3536/3545] Built HFold (3.3s)
+⚠ [3538/3545] Built CollisionWalk.DistinctPairs (4.0s)
+warning: CollisionWalk/DistinctPairs.lean:52:5: Variable name `hU` is not explicitly referenced.
 
-The goal is a proposition, so `have` is preferred over `haveI`.
-The difference between `have` and `haveI` is that `haveI` inlines the value.
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hU
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: CollisionWalk/DistinctPairs.lean:52:18: Variable name `hV` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hV
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [3539/3545] Built Staircase.TrailMain (9.5s)
+warning: Staircase/TrailMain.lean:30:2: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-✔ [3536/3542] Built Staircase.ManyFinish (3.2s)
-✔ [3537/3542] Built CollisionWalk (2.5s)
-✔ [3539/3542] Built Staircase.ManyLower (3.3s)
-✔ [3540/3542] Built Staircase.ManyLaw (2.8s)
-✔ [3541/3542] Built Staircase (2.6s)
-Build completed successfully (3542 jobs).
+✔ [3540/3545] Built Staircase.GroupStaircase (3.4s)
+✔ [3541/3545] Built CollisionWalk.Four (4.1s)
+✔ [3542/3545] Built Staircase (3.1s)
+✔ [3544/3545] Built CollisionWalk (3.1s)
+Build completed successfully (3545 jobs).

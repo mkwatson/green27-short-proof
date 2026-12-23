@@ -20,93 +20,52 @@ open Finset Real Tableaux Atlas
 open scoped Pointwise Classical
 noncomputable section
 
-/-- A geometric majorant for the endpoint costs starting at level 112. -/
-private lemma psi_from_112 (i : ℕ) :
-    psi (112+i) ≤ (113^2 / 2^56 : ℝ) * (3/4)^i := by
-  have hsqrt : (√(2:ℝ))⁻¹ ≤ 5/7 := by
-    have h : (7/5:ℝ) ≤ √2 := (Real.le_sqrt (by norm_num) (by norm_num)).mpr (by norm_num)
-    calc
-      _ ≤ (7/5:ℝ)⁻¹ := inv_anti₀ (by norm_num) h
-      _ = _ := by norm_num
-  let a (i : ℕ) : ℝ := 113 + (i:ℝ)
-  have ha (i : ℕ) : (a i)^2 * ((√(2:ℝ))⁻¹)^i ≤ 113^2 * (3/4)^i := by
-    induction i with
-    | zero => norm_num [a]
-    | succ i ih =>
-      have hstep : (a (i+1))^2 ≤ (21/20)*(a i)^2 := by
-        simp only [a, Nat.cast_add, Nat.cast_one]
-        nlinarith only [Nat.cast_nonneg (α:=ℝ) i, sq_nonneg (i:ℝ)]
-      rw [pow_succ ((√(2:ℝ))⁻¹) i, pow_succ (3/4:ℝ) i]
-      calc
-        _ = (a (i+1))^2 * (√(2:ℝ))⁻¹ * ((√(2:ℝ))⁻¹)^i := by ring
-        _ ≤ ((21/20)*(a i)^2) * (5/7) * ((√(2:ℝ))⁻¹)^i :=
-          mul_le_mul_of_nonneg_right (mul_le_mul hstep hsqrt (by positivity) (by positivity))
-            (by positivity)
-        _ = ((a i)^2 * ((√(2:ℝ))⁻¹)^i) * (3/4) := by ring
-        _ ≤ (113^2 * (3/4)^i) * (3/4) := mul_le_mul_of_nonneg_right ih (by norm_num)
-        _ = _ := mul_assoc _ _ _
-  have hpow : (√(2:ℝ))^112 = (2:ℝ)^56 := by
-    rw [show (112:ℕ) = 2*56 by decide, pow_mul, sq_sqrt (by norm_num)]
-  simp only [psi, Nat.cast_add, Nat.cast_ofNat, pow_add ((√(2:ℝ))⁻¹)]
-  rw [show ((√(2:ℝ))⁻¹)^112 = ((2:ℝ)^56)⁻¹ by rw [inv_pow, hpow]]
-  calc
-    _ = ((a i)^2 * ((√(2:ℝ))⁻¹)^i) / (2:ℝ)^56 := by unfold a; ring
-    _ ≤ (113^2 * (3/4)^i) / (2:ℝ)^56 :=
-      div_le_div_of_nonneg_right (ha i) (by positivity)
-    _ = _ := by ring
-
 /-- A fixed cutoff for coefficients up to the one used by the path proof. -/
 theorem dyadic_tail_112 {C : ℝ} (hC' : C ≤ 8000000000)
     (s : Finset ℕ) (hs : ∀ j ∈ s, 112 ≤ j) : C * ∑ j ∈ s, psi j ≤ 1/4 := by
-  have hsub : s ⊆ Ico 112 (s.sup id + 1) := by
-    intro j hj
-    exact mem_Ico.mpr ⟨hs j hj, Nat.lt_succ_of_le (le_sup (f := id) hj)⟩
-  have hsum : ∑ j ∈ s, psi j ≤ 113^2 / (2:ℝ)^56 * 4 := calc
-    _ ≤ ∑ j ∈ Ico 112 (s.sup id + 1), psi j :=
-      sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => (by unfold psi; positivity))
-    _ = ∑ i ∈ range (s.sup id + 1 - 112), psi (112+i) := by
-      rw [sum_Ico_eq_sum_range]
-    _ ≤ ∑ i ∈ range (s.sup id + 1 - 112), (113^2 / (2:ℝ)^56) * (3/4)^i :=
-      sum_le_sum (fun i _ => psi_from_112 i)
-    _ ≤ _ := by
-      rw [← mul_sum]
-      apply mul_le_mul_of_nonneg_left _ (by positivity)
-      have h := (summable_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 3/4)
-        (by norm_num : (3/4:ℝ) < 1)).sum_le_tsum (range (s.sup id + 1 - 112))
-          (fun i _ => by positivity)
-      rw [tsum_geometric_of_lt_one (by norm_num : (0:ℝ) ≤ 3/4) (by norm_num)] at h
-      convert h using 1; norm_num
-  exact (mul_le_mul hC' hsum (sum_nonneg fun j _ => (by unfold psi; positivity))
+  let r : ℝ := 5/7
+  let f (i : ℕ) := (113+(i:ℝ))^2 * r^i
+  have hr : ‖r‖ < 1 := by norm_num [r]
+  have hsqrt : (√(2:ℝ))⁻¹ ≤ r := by
+    have h : (7/5:ℝ) ≤ √2 := (Real.le_sqrt (by norm_num) (by norm_num)).mpr (by norm_num)
+    exact (inv_anti₀ (by norm_num : (0:ℝ) < 7/5) h).trans_eq (by norm_num [r])
+  have hbase : ((√(2:ℝ))⁻¹)^112 = ((2:ℝ)^56)⁻¹ := by
+    rw [inv_pow, show (112:ℕ) = 2*56 by decide, pow_mul, sq_sqrt (by norm_num)]
+  have hmajor (i : ℕ) : psi (112+i) ≤ ((2:ℝ)^56)⁻¹ * f i := by
+    rw [psi, pow_add ((√(2:ℝ))⁻¹) 112 i, hbase]
+    push_cast
+    calc
+      _ = ((2:ℝ)^56)⁻¹ * ((113+(i:ℝ))^2 * ((√(2:ℝ))⁻¹)^i) := by ring
+      _ ≤ _ := by dsimp [f]; gcongr
+  have hmoments := ((hasSum_geometric_of_norm_lt_one hr).mul_left (113^2)).add
+    (((hasSum_coe_mul_geometric_of_norm_lt_one hr).mul_left 226).add
+      (hasSum_sq_mul_geometric_of_norm_lt_one hr))
+  have hsum : HasSum f (93443/2 : ℝ) := by
+    have h := hmoments.congr_fun (fun i => show f i = _ by dsimp [f]; ring)
+    norm_num [r] at h ⊢
+    exact h
+  let u := s.sup id + 1
+  have hsub : s ⊆ Ico 112 u := fun j hj =>
+    mem_Ico.mpr ⟨hs j hj, Nat.lt_succ_of_le (le_sup (f := id) hj)⟩
+  have ht : ∑ j ∈ s, psi j ≤ ((2:ℝ)^56)⁻¹ * (93443/2) := calc
+    _ ≤ ∑ j ∈ Ico 112 u, psi j :=
+      sum_le_sum_of_subset_of_nonneg hsub (fun j _ _ => by unfold psi; positivity)
+    _ = ∑ i ∈ range (u-112), psi (112+i) := by rw [sum_Ico_eq_sum_range]
+    _ ≤ ∑ i ∈ range (u-112), ((2:ℝ)^56)⁻¹ * f i := sum_le_sum (fun i _ => hmajor i)
+    _ = ((2:ℝ)^56)⁻¹ * ∑ i ∈ range (u-112), f i := (mul_sum _ _ _).symm
+    _ ≤ _ := mul_le_mul_of_nonneg_left
+      ((hsum.summable.sum_le_tsum _ (fun _ _ => by dsimp [f, r]; positivity)).trans_eq hsum.tsum_eq)
+      (by positivity)
+  exact (mul_le_mul hC' ht (sum_nonneg fun j _ => (by unfold psi; positivity))
     (by norm_num : (0:ℝ) ≤ 8000000000)).trans (by norm_num)
 
 private def explicitSize : ℕ := (2^112)^256
 
 private lemma fixed_window {n t : ℕ} (hn : explicitSize ≤ n) (ht : 1 ≤ t) (hk : t ≤ K n)
     (hr : (K n:ℝ)/t ≤ gauge n^2) : Window n t 112 ∧ threshold finalDegree ≤ gauge n := by
-  have hsize : 0 < explicitSize := by unfold explicitSize; positivity
-  have hn' := hsize.trans_le hn
-  have hg : (2:ℝ)^112 ≤ gauge n := by
-    apply (pow_le_pow_iff_left₀ (by positivity) (by unfold gauge; positivity)
-      (by decide : (256:ℕ) ≠ 0)).mp
-    rw [gauge_pow hn']
-    exact_mod_cast hn
-  have hx : (512:ℝ)^2 ≤ gauge n := (by norm_num : (512:ℝ)^2 ≤ 2^112).trans hg
-  have hpos : 0 < gauge n := by unfold gauge; positivity
-  have hs : 512 ≤ √(gauge n) := (Real.le_sqrt (by norm_num) (by positivity)).mpr hx
-  have hlog : log (gauge n) ≤ 2 * √(gauge n) := by
-    have h := log_le_sub_one_of_pos (sqrt_pos.mpr hpos)
-    rw [log_sqrt hpos.le] at h
-    linarith
-  have hnl : log (n:ℝ) ≤ gauge n := calc
-    _ = log (gauge n ^ 256) := congrArg log (gauge_pow hn').symm
-    _ = 256 * log (gauge n) := by simp [log_pow]
-    _ ≤ 512 * √(gauge n) := by linarith
-    _ ≤ gauge n := by
-      simpa only [mul_self_sqrt hpos.le] using
-        mul_le_mul_of_nonneg_right hs (sqrt_nonneg (gauge n))
-  refine ⟨⟨hn',(show (128:ℝ) ≤ 2^112 by norm_num).trans hg,hnl,by exact_mod_cast hg,ht,hk,hr⟩,?_⟩
-  exact (show threshold finalDegree ≤ (2:ℝ)^112 by
-    norm_num [threshold, lengthExponent, degree, finalDegree, Radius.exponent, Radius.bits, height]).trans hg
+  obtain ⟨window, hg⟩ := Window.of_power (M := 2^112) (by decide) le_rfl hn ht hk hr
+  refine ⟨window, le_trans ?_ (by exact_mod_cast hg : (2:ℝ)^112 ≤ gauge n)⟩
+  norm_num [threshold, lengthExponent, degree, finalDegree, Radius.exponent, Radius.bits, height]
 
 set_option maxRecDepth 4096 in
 private theorem cover_step_fixed {Γ : Type u} [AddCommGroup Γ] [DecidableEq Γ]
@@ -122,10 +81,9 @@ private theorem cover_step_fixed {Γ : Type u} [AddCommGroup Γ] [DecidableEq Γ
   obtain ⟨s⟩ := Atlas.layout d reg hJ
   obtain ⟨P,Q,f,hP,hQ,hn',hsub⟩ := compress s reg ha hJ hk hu hcard
   have hv := error_cost d reg hm hP
-  have hx : 2 ≤ (2^112)^finalDegree := calc
-    2 ≤ 2^10 := by decide
-    _ ≤ 2^112 := Nat.pow_le_pow_right (by decide) hJ
-    _ ≤ (2^112)^finalDegree := Nat.le_self_pow (by norm_num [finalDegree, Radius.exponent, Radius.bits, height]) _
+  have hx : 2 ≤ (2^112)^finalDegree :=
+    (by decide : 2 ≤ (2:ℕ)^112).trans
+      (Nat.le_self_pow (by norm_num [finalDegree, Radius.exponent, Radius.bits, height]) _)
   exact scale_cost (b:=finalDegree) (n:=f) ha hs reg hJ (offset_base d P) s.source (by norm_num) hQ hsub hn' hx hw hv
 
 set_option maxRecDepth 4096 in
@@ -158,12 +116,10 @@ lemma shape {s t k : ℝ} (hs : 0 < s) (hst : s ≤ t) (htk : t ≤ k) :
       apply mul_le_mul_of_nonneg_left _ hs.le
       nlinarith only [hr,he,mul_nonneg hl (sub_nonneg.mpr hq)]
     _ = _ := by
-      have hv : s*√(t/s) = t*√(s/t) := by
-        rw [sqrt_div ht.le,sqrt_div hs.le]
-        have hs' := sqrt_pos.mpr hs
-        have ht' := sqrt_pos.mpr ht
-        field_simp
-        rw [sq_sqrt ht.le,sq_sqrt hs.le]
+      have hv : s*√(t/s) = t*√(s/t) := calc
+        _ = √(s^2*(t/s)) := by rw [sqrt_mul (sq_nonneg s), sqrt_sq hs.le]
+        _ = √(t^2*(s/t)) := congrArg sqrt (by field_simp [hs.ne', ht.ne'])
+        _ = _ := by rw [sqrt_mul (sq_nonneg t), sqrt_sq ht.le]
       rw [← mul_assoc,mul_right_comm s,mul_right_comm t,hv]
 
 /-- At a first violation, every shorter sumset satisfies exactly the
@@ -194,7 +150,9 @@ theorem bounded_cover_profile
     (hu : FewClosed A k (K n)) (hcard : A.card ≤ K n*k) (t : ℕ) :
     1 ≤ t → t ≤ K n → E A t ≤ boundedProfileConstant*t*(2+log ((K n:ℝ)/t)) := by
   let C := boundedProfileConstant
-  have hnc : 400 ≤ C := by unfold C boundedProfileConstant; linarith [growth_pos finalDegree 112 (C := 3) (by norm_num)]
+  have hC : 30000 ≤ C := by
+    unfold C boundedProfileConstant
+    linarith [growth_pos finalDegree 112 (C := 3) (by norm_num)]
   have hne : A.Nonempty := ⟨0,ha⟩
   have hpos : 0 < n := by
     obtain ⟨S,⟨w⟩⟩ := init.2.2
@@ -210,36 +168,26 @@ theorem bounded_cover_profile
     have hl : 0 ≤ log ((K n:ℝ)/t) :=
       log_nonneg ((one_le_div ht').mpr (Nat.cast_le.mpr htk))
     by_contra! hf
-    have hshort := crossing (A:=A) (by linarith : 0 ≤ C) ht htk
+    have hshort := crossing (A:=A) (by linarith only [hC] : 0 ≤ C) ht htk
       (fun s hs hp => ih s hs hp (hs.le.trans htk)) hf
     have hlo : C*(2+log ((K n:ℝ)/t)) < 2*log n := by
-      apply lt_of_mul_lt_mul_left _ ht'.le
-      exact (show (t:ℝ)*(C*(2+log ((K n:ℝ)/t))) = C*t*(2+log ((K n:ℝ)/t)) by ring) ▸
-        hf.trans_le ((E_le _ hne t).trans (mul_le_mul_of_nonneg_left hlarge ht'.le))
+      have he := (E_le _ hne t).trans (mul_le_mul_of_nonneg_left hlarge ht'.le)
+      exact lt_of_mul_lt_mul_left (by nlinarith only [hf, he]) ht'.le
     have hn : explicitSize ≤ n := by
-      by_contra! hh
-      have logSize : log (explicitSize:ℝ) ≤ 28672 := by
-        unfold explicitSize
-        simp only [Nat.cast_pow, Nat.cast_ofNat, log_pow]
-        have h2 := log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 2)
-        norm_num at h2 ⊢
-        linarith
-      have hnLog := (Real.log_le_log hn' (by exact_mod_cast hh.le)).trans logSize
-      have hC : 28672 ≤ C := by
-        unfold C boundedProfileConstant
-        linarith [growth_pos finalDegree 112 (C := 3) (by norm_num)]
-      nlinarith only [hlo, hnLog, hC, hnc, hl, mul_nonneg (show 0 ≤ C by linarith) hl]
+      by_contra! hsmall
+      have hlog := log_le_log hn' (show (n:ℝ) ≤ explicitSize by exact_mod_cast hsmall.le)
+      simp only [explicitSize, Nat.cast_pow, Nat.cast_ofNat, log_pow] at hlog
+      nlinarith only [hlo, hlog, hC, log_le_sub_one_of_pos (by norm_num : (0:ℝ) < 2),
+        mul_nonneg (show 0 ≤ C by linarith only [hC]) hl]
     have hratio : (K n:ℝ)/t ≤ gauge n^2 := by
       by_contra! hr
-      have hp : 0 < gauge n := by exact exp_pos _
-      have hj := log_le_log (pow_pos hp 2) hr.le
-      rw [log_pow,gauge,log_exp] at hj
-      norm_num at hj
-      nlinarith only [hj,hl,hlo,hnc]
+      have hj := log_le_log (pow_pos (exp_pos _) 2) hr.le
+      simp only [log_pow, log_exp] at hj
+      nlinarith only [hj, hl, hlo, hC]
     have he := cover_step_fixed ha init hk hu hcard hn hshort hratio
     apply hf.not_ge
     refine he.trans ?_
-    have hle : growthConstant finalDegree 112 3 ≤ C := by unfold C boundedProfileConstant; linarith
+    have hle : growthConstant finalDegree 112 3 ≤ C := le_add_of_nonneg_right (by norm_num)
     gcongr; linarith
 
 /-- The initial cover may have fewer centers than the number of labels. -/

@@ -1,3 +1,4 @@
+import Staircase.Pattern
 import Staircase.TrailMain
 import Staircase.Optimum
 
@@ -36,26 +37,6 @@ lemma Uniform.pairs (u : Uniform A 2 k) : M4.AtLeast k A := by
   rcases same with ⟨l,r⟩|⟨l,r⟩
   · rw [l,r]
   rw [l,r,Multiset.pair_comm]
-
-lemma height_quota (k : ℕ) : k ≤ blocks (ThreeReps.height k) 2 := by
-  have e := blocks_pair (ThreeReps.height k) (height_spec k).1
-  have := (height_spec k).2
-  omega
-
-/-- A uniform lower bound for every group with sufficiently large least prime. -/
-theorem group_pair_lower (hk : 2 ≤ k) {ε : ℝ} (he : 0 < ε) (he' : ε < (ThreeReps.height k : ℝ)) :
-    ∀ᶠ P : ℕ in atTop, ∀ (G : Type) [AddCommGroup G] [Finite G] [DecidableEq G],
-      P = (Nat.card G).minFac → ∀ A : Finset G, A.Nonempty → Uniform A 2 k →
-        (log P)^((ThreeReps.height k : ℝ)-ε) ≤ A.card := by
-  have h2 := (height_bounds hk).1
-  have prev : Nat.centralBinom (ThreeReps.height k-1) < 2*k := by
-    by_contra! hc
-    have := height_min (show 1 ≤ ThreeReps.height k-1 by omega) hc
-    omega
-  have hh : (1:ℝ) ≤ ThreeReps.height k := by exact_mod_cast (height_spec k).1
-  filter_upwards [M4.Trail.group_lower_of_sparse_tables hk hh
-    (M4.Trail.sparse_tables k _ h2 prev) he he'] with P small G _ _ _ eq A ne u
-  exact small G eq A ne u.pairs
 
 /-- A single witness simultaneously satisfies the strict quotas
 through H and supplies R strict outputs on repeated inputs. Any nonempty set

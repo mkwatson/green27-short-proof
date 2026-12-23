@@ -1,3 +1,4 @@
+import HFold.Word
 import HFold.Insertion
 import HFold.Spread
 import HFold.DenseBlocks
@@ -9,19 +10,6 @@ noncomputable section
 
 variable {W ι G : Type*} [Fintype W] [Fintype ι] [DecidableEq ι]
     [AddCommGroup G] {k C r : ℕ}
-
-def word (s : Multiset ι) (e : s.card = r) : Fin r → ι :=
-  fun i => s.toList.get (i.cast (by simp [e]))
-
-lemma word_spec (s : Multiset ι) (e : s.card = r) :
-    (↑(List.ofFn (word s e)) : Multiset ι) = s := by
-  have he : ∀ (r : ℕ) (l : List ι) (d : l.length = r), List.ofFn (fun i : Fin r =>
-      l.get (i.cast d.symm)) = l := by
-    intro r l d
-    subst r
-    exact List.ofFn_get l
-  unfold word
-  rw [he r s.toList (by simp [e]),Multiset.coe_toList]
 
 lemma words (s : W → Multiset ι) (e : ∀ w, (s w).card = r) (h : Twice s) :
     ∃ a : W → Fin r → ι, Twice a ∧ ∀ w, (↑(List.ofFn (a w)) : Multiset ι) = s w := by

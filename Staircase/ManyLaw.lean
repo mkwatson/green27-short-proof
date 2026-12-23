@@ -1,5 +1,5 @@
 import Staircase.ManyLower
-import Staircase.GroupStaircase
+import Staircase.Optimum
 
 /-! Unrestricted unordered representations, with repeated inputs and outputs
 allowed. All quantifiers over groups are uniform in their least prime. -/
@@ -8,47 +8,6 @@ open scoped Pointwise
 namespace Green27.Coincidence
 noncomputable section
 variable {h k : ℕ}
-
-/-- The arity-three quota of sixteen, stated directly for all sets and with the
-simultaneous strict construction as its upper witness. -/
-theorem triple_sixteen :
-    ∃ K : ℝ, 0 < K ∧ ∀ ε : ℝ, 0 < ε → ε < 3 →
-    ∀ᶠ P : ℕ in atTop, ∀ (G : Type) [AddCommGroup G] [Finite G] [DecidableEq G],
-      1 < Nat.card G → P = (Nat.card G).minFac →
-      (∀ A : Finset G, A.Nonempty → Uniform A 3 16 → (log P)^(3-ε) ≤ A.card) ∧
-      ∃ A : Finset G, A.Nonempty ∧ Uniform A 3 16 ∧ Profile 3 3 0 A ∧
-        (A.card:ℝ) ≤ K*(log P)^3 := by
-  obtain ⟨K,hK,build⟩ := common_upper 3 3 0 (by decide)
-  refine ⟨K,hK,?_⟩
-  intro ε he h3
-  filter_upwards [M4.Trail.ManyFold.triple_lower he h3,
-    eventually_ge_atTop (2*budget 3 3 0+3)] with P lo hp G _ _ _ ng eq
-  obtain ⟨A,p,sz⟩ := build G ng (hp.trans_eq eq)
-  have ne := card_pos.mp ((by decide : 0 < 3).trans_le p.size)
-  exact ⟨lo G eq,A,ne,p.uniform (by decide) le_rfl (by decide),p,by rwa [eq]⟩
-
-private lemma reaches (hh : 2 ≤ h) (k : ℕ) : ∃ d : ℕ, 0 < d ∧ k ≤ blocks d h := by
-  let d := ThreeReps.height k
-  have dp : 0 < d := (ThreeReps.height_spec k).1
-  have inc : Monotone (blocks d) := by
-    apply monotone_nat_of_le_succ
-    intro n
-    rw [blocks]
-    apply Nat.le_mul_of_pos_left
-    apply Nat.choose_pos
-    rw [Nat.mul_succ]
-    omega
-  exact ⟨d,dp,(height_quota k).trans (inc hh)⟩
-
-/-- Zero in the constant case. When h < 2 and k > 1 the minimum does not
-exist, and the law below uses the empty-set branch. -/
-def exponent (h k : ℕ) : ℕ :=
-  if ok : 2 ≤ h ∧ 2 ≤ k then Nat.find (reaches ok.1 k) else 0
-
-theorem exponent_spec (hh : 2 ≤ h) (hk : 2 ≤ k) :
-    IsLeast {d : ℕ | 0 < d ∧ k ≤ blocks d h} (exponent h k) := by
-  rw [exponent,dite_eq_left (And.intro hh hk)]
-  exact ⟨Nat.find_spec (reaches hh k),fun _ hd => Nat.find_min' (reaches hh k) hd⟩
 
 theorem triple_degree : exponent 3 16 = 3 := by
   have sp := exponent_spec (by decide : 2 ≤ 3) (by decide : 2 ≤ 16)
@@ -63,19 +22,27 @@ theorem triple_degree : exponent 3 16 = 3 := by
     exact ((by decide : ¬ 16 ≤ blocks 2 3) c).elim
   exact e
 
+/-- The arity-three quota of sixteen, stated directly for all sets and with the
+simultaneous strict construction as its upper witness. -/
+theorem triple_sixteen :
+    ∃ K : ℝ, 0 < K ∧ ∀ ε : ℝ, 0 < ε → ε < 3 →
+    ∀ᶠ P : ℕ in atTop, ∀ (G : Type) [AddCommGroup G] [Finite G] [DecidableEq G],
+      1 < Nat.card G → P = (Nat.card G).minFac →
+      (∀ A : Finset G, A.Nonempty → Uniform A 3 16 → (log P)^(3-ε) ≤ A.card) ∧
+      ∃ A : Finset G, A.Nonempty ∧ Uniform A 3 16 ∧ Profile 3 3 0 A ∧
+        (A.card:ℝ) ≤ K*(log P)^3 := by
+  obtain ⟨K,hK,build,_⟩ := coincidence_bound (by decide : 2 ≤ 3) (by decide : 2 ≤ 16)
+  rw [triple_degree] at build
+  refine ⟨K,hK,?_⟩
+  intro ε he h3
+  have lo := many_lower (by decide : 2 ≤ 3) (by decide : 2 ≤ 16) he
+    (by simpa [triple_degree] using h3)
+  rw [triple_degree] at lo
+  filter_upwards [lo,eventually_ge_atTop (2*budget 3 3 0+3)] with P l hp G _ _ _ ng eq
+  simpa [eq] using And.intro (l G eq) (build G ng (hp.trans_eq eq))
+
 def quotaSizes (G : Type) [AddCommGroup G] [DecidableEq G] (h k : ℕ) : Set ℕ :=
   {n | ∃ A : Finset G, A.Nonempty ∧ Uniform A h k ∧ A.card = n}
-
-theorem many_lower (hh : 2 ≤ h) (hk : 2 ≤ k) {ε : ℝ} (he : 0 < ε)
-    (he' : ε < (exponent h k:ℝ)) :
-    ∀ᶠ P : ℕ in atTop, ∀ (G : Type) [AddCommGroup G] [Finite G] [DecidableEq G],
-      P = (Nat.card G).minFac → ∀ A : Finset G, A.Nonempty → Uniform A h k →
-        (log P)^((exponent h k:ℝ)-ε) ≤ A.card := by
-  have sp := exponent_spec hh hk
-  have prev (d : ℕ) (hd : 0 < d) (lt : d < exponent h k) : blocks d h < k :=
-    lt_of_not_ge fun le => lt.not_ge (sp.2 (show 0 < d ∧ k ≤ blocks d h from ⟨hd,le⟩))
-  exact M4.Trail.ManyFold.lower_of_sparse hh hk (Nat.cast_pos.mpr sp.1.1)
-    (fun _ _ => M4.Trail.ManyFold.sparse hh hk sp.1.1 prev) he he'
 
 private theorem singleton_min (hk : k ≤ 1) (G : Type) [AddCommGroup G] [DecidableEq G] :
     IsLeast (quotaSizes G h k) 1 := by
@@ -148,14 +115,13 @@ theorem coincidence_law (h k : ℕ) :
         rw [← blocks_factorial dp] at dk
         exact sp.2 (show 0 < d ∧ k ≤ blocks d h from ⟨dp,Nat.le_of_mul_le_mul_right
           (Nat.le_of_mul_le_mul_right dk (Nat.factorial_pos _)) (pow_pos (Nat.factorial_pos _) _)⟩)
-      obtain ⟨K,hK,build⟩ := common_upper (exponent h k) h 0 sp.1.1
+      obtain ⟨K,hK,build,_⟩ := coincidence_bound hh hk
       refine ⟨K,hK,?_⟩
       intro ε he he'
       filter_upwards [many_lower hh hk he he',
         eventually_ge_atTop (2*budget (exponent h k) h 0+3)] with P lo hp G _ _ _ ng eq
-      obtain ⟨A,p,sz⟩ := build G ng (hp.trans_eq eq)
-      have ne := card_pos.mp ((show 0 < h by omega).trans_le p.size)
-      have mem : A.card ∈ quotaSizes G h k := ⟨A,ne,p.uniform hh le_rfl sp.1.2,rfl⟩
+      obtain ⟨A,ne,q,_,sz⟩ := build G ng (hp.trans_eq eq)
+      have mem : A.card ∈ quotaSizes G h k := ⟨A,ne,q,rfl⟩
       have ex : (quotaSizes G h k).Nonempty := ⟨_,mem⟩
       obtain ⟨Z,hZ,u,c⟩ := Nat.sInf_mem ex
       rw [← eq] at sz

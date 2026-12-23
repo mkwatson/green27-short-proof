@@ -163,36 +163,36 @@ theorem levels : (top n : ℝ) ≤ 3 * gauge n := by
 
 end Window
 
+/-- A lower bound on the size in power form supplies the whole window. -/
+theorem Window.of_power {n t J M : ℕ} (hM : 512^2 ≤ M) (hb : 2^J ≤ M)
+    (hn : M^256 ≤ n) (ht : 1 ≤ t) (hk : t ≤ K n) (hr : (K n:ℝ)/t ≤ gauge n^2) :
+    Window n t J ∧ (M:ℝ) ≤ gauge n := by
+  have hn' := (pow_pos ((by decide : 0 < 512^2).trans_le hM) 256).trans_le hn
+  have hm : (M:ℝ) ≤ gauge n := by
+    apply (pow_le_pow_iff_left₀ (by positivity) (gauge_pos n).le (by decide : 256 ≠ 0)).mp
+    rw [gauge_pow hn']
+    exact_mod_cast hn
+  have hsq : (512:ℝ)^2 ≤ gauge n := (by exact_mod_cast hM : (512:ℝ)^2 ≤ M).trans hm
+  have hhalf := log_le_sub_one_of_pos (sqrt_pos.mpr (gauge_pos n))
+  rw [log_sqrt (gauge_pos n).le] at hhalf
+  have hmul := mul_le_mul_of_nonneg_right
+    ((Real.le_sqrt (by norm_num) (gauge_pos n).le).mpr hsq) (sqrt_nonneg (gauge n))
+  rw [mul_self_sqrt (gauge_pos n).le] at hmul
+  have hlog : log (n:ℝ) ≤ gauge n := by
+    rw [← gauge_pow hn', log_pow]
+    norm_num at hhalf ⊢
+    linarith only [hhalf, hmul]
+  exact ⟨⟨hn', (by norm_num : (128:ℝ) ≤ 512^2).trans hsq, hlog,
+    (by exact_mod_cast hb : ((2^J : ℕ):ℝ) ≤ M).trans hm, ht, hk, hr⟩, hm⟩
+
 theorem window_large (J : ℕ) (C : ℝ) :
     ∃ N : ℕ, ∀ n ≥ N, ∀ t, 1 ≤ t → t ≤ K n →
       (K n : ℝ) / t ≤ gauge n ^ 2 → Window n t J ∧ C ≤ gauge n := by
-  let M : ℝ := max 512 (max C ((2^J : ℕ) : ℝ))
-  let N : ℕ := ⌈exp (256 * M)⌉₊
-  have hN : 0 < N := Nat.ceil_pos.mpr (exp_pos _)
-  refine ⟨N, fun n hn t ht hk hr => ?_⟩
-  let z : ℝ := log n / 256
-  have hexp : exp (256 * M) ≤ (n : ℝ) :=
-    (Nat.le_ceil (exp (256 * M))).trans (by exact_mod_cast hn)
-  have hlog := Real.log_le_log (exp_pos _) hexp
-  rw [log_exp] at hlog
-  have hM : M ≤ z := by
-    apply (le_div_iff₀ (by norm_num : (0 : ℝ) < 256)).mpr
-    linarith only [hlog]
-  have hz : 512 ≤ z := (le_max_left _ _).trans hM
-  have hzg : z ≤ gauge n := by
-    change z ≤ exp z
-    linarith only [add_one_le_exp z]
-  have hx : 0 ≤ z := by linarith only [hz]
-  have hprod := mul_nonneg hx (show 0 ≤ z - 512 by linarith only [hz])
-  have hquad := quadratic_le_exp_of_nonneg hx
-  have hzlog : log n = 256 * z := by unfold z; ring
-  have hlogg : log n ≤ gauge n := by
-    rw [hzlog]
-    change 256 * z ≤ exp z
-    nlinarith only [hx, hprod, hquad]
-  have hMg := hM.trans hzg
-  have hmax : max C ((2^J : ℕ) : ℝ) ≤ gauge n := (le_max_right _ _).trans hMg
-  exact ⟨⟨hN.trans_le hn, (by norm_num : (128 : ℝ) ≤ 512).trans (hz.trans hzg),
-    hlogg, (le_max_right _ _).trans hmax, ht, hk, hr⟩, (le_max_left _ _).trans hmax⟩
+  let M : ℕ := max (512^2) (max ⌈C⌉₊ (2^J))
+  have hC : ⌈C⌉₊ ≤ M := (le_max_left _ _).trans (le_max_right _ _)
+  refine ⟨M^256, fun n hn t ht hk hr => ?_⟩
+  obtain ⟨window, hm⟩ := Window.of_power (M := M) (le_max_left _ _)
+    ((le_max_right _ _).trans (le_max_right _ _)) hn ht hk hr
+  exact ⟨window, (Nat.le_ceil C).trans ((by exact_mod_cast hC : (⌈C⌉₊:ℝ) ≤ M).trans hm)⟩
 
 end Green27
