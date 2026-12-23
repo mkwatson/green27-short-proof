@@ -1,0 +1,21 @@
+NUMERICAL Green27.Color.prime_lower uses 642 local declarations in 37 modules with 5423 physical lines
+NUMERICAL 0 modules with 0 lines include or depend on the statement interface
+NUMERICAL Spot.Blueprint.problem27_by_paths uses 652 local declarations in 39 modules with 5491 physical lines
+NUMERICAL 2 modules with 68 lines include or depend on the statement interface SpotProgram.ColorFinish SpotProgram.Statement
+PROVED  Every proof import resolves to Mathlib or a listed local module.
+PROVED  The import and audited declaration module sets agree for both proof roots.
+PROVED  Both roots have exactly the axioms propext, Classical.choice and Quot.sound.
+NUMERICAL NEWPROOF.md has 148 lines and 3131 whitespace-separated tokens
+NUMERICAL PROOF.md has 199 lines and 2956 whitespace-separated tokens
+PROVED  No forbidden proof commands found in the 41 Lean sources.
+NUMERICAL 119 reference sources
+NUMERICAL 0 modules with 0 physical lines have a reference path
+NUMERICAL 0 modules with 0 physical lines include or import any such file, transitively
+NUMERICAL The three original definitions match verbatim in 6 lines
+NUMERICAL 3-line overlap  SpotProgram.Statement 13-16   Green27/Basic.lean 8-12
+NUMERICAL 3-line overlap  SpotProgram.Statement 15-17   Green27/Basic.lean 11-13
+NUMERICAL 3-line overlap  SpotProgram.Statement 19-22   Green27/Extremal.lean 17-20
+NUMERICAL 0 modules outside Statement with any normalized three-line match
+PROVED  The problem statement matches the starting Blueprint verbatim.
+NUMERICAL 16 new paths, 23 retained paths
+NUMERICAL Unchanged after normalization SpotProgram.ColorBatch SpotProgram.ColorLists SpotProgram.ColorPath

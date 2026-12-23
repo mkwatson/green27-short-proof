@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Run in the project root with "lake env bash check" on the build VM.
+set -euo pipefail
+for tool in lean leanexport leanchecker nanoda_bin; do
+    command -v "$tool" >/dev/null || { printf 'Missing tool %s\n' "$tool" >&2; exit 1; }
+done
+export_file=$(mktemp .lake/green27-export.XXXXXXXX)
+trap 'rm -f -- "$export_file"' EXIT
+lean --version
+nanoda_bin --help | sed -n '1p'
+printf '%s\n' 'Exporting both theorem roots and their dependencies'
+leanexport SpotProgram.ColorFinish -- Green27.Color.prime_lower Spot.Blueprint.problem27_by_paths > "$export_file"
+head -n 1 "$export_file"
+printf 'Export bytes %s\n' "$(wc -c < "$export_file")"
+sha256sum < "$export_file"
+printf '%s\n' 'Replaying with the Lean kernel'
+leanchecker --from-export "$export_file"
+printf '%s\n' 'Checking with Nanoda'
+nanoda_bin nanoda.json < "$export_file"

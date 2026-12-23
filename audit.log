@@ -1,0 +1,133 @@
+def Green27.NoUniqueSums.{u_1} : {G : Type u_1} → [AddCommGroup G] → Finset G → Prop :=
+fun {G} [AddCommGroup G] A => ∀ a ∈ A, ∀ b ∈ A, ∃ c ∈ A, ∃ d ∈ A, a + b = c + d ∧ ¬(a = c ∧ b = d ∨ a = d ∧ b = c)
+def Green27.minimum.{u_2} : (G : Type u_2) → [AddCommGroup G] → ℕ :=
+fun G [AddCommGroup G] => sInf {n | ∃ A, A.card = n ∧ 2 ≤ n ∧ Green27.NoUniqueSums A}
+def Green27.m : ℕ → ℕ :=
+fun p => Green27.minimum (ZMod p)
+def Spot.Blueprint.Problem27 : Prop :=
+∃ c, 0 < c ∧ ∀ (p : ℕ), Nat.Prime p → 3 ≤ p → c * Real.log ↑p ^ 2 ≤ ↑(Green27.m p)
+Green27.pascal_bound {p : ℕ} [Fact (Nat.Prime p)] {U V : Finset (ZMod p)} (hU : U.Nonempty) (hV : V.Nonempty)
+  (h : ∀ a ∈ U, ∀ b ∈ V, ∃ c ∈ U, ∃ d ∈ V, a + b = c + d ∧ a ≠ c) {k L : ℕ} (hk : 0 < k)
+  (hg : (k • (U ∪ V)).card ≤ L ^ k) : p ≤ (k • (U ∪ V)).card ^ (L + 1)
+Green27.Color.profile.{u} :
+  ∃ C,
+    1 ≤ C ∧
+      ∀ (Γ : Type u) [inst : AddCommGroup Γ] [inst_1 : DecidableEq Γ] (A : Finset Γ),
+        A.Nonempty →
+          Green27.Escapes A (Green27.K A.card) →
+            ∀ (s : ℕ), 1 ≤ s → s ≤ Green27.K A.card → Green27.E A s ≤ C * ↑s * (2 + Real.log (↑(Green27.K A.card) / ↑s))
+Green27.Color.prime_lower :
+  ∃ c,
+    0 < c ∧
+      ∀ (p : ℕ),
+        Nat.Prime p →
+          ∀ (A : Finset (ZMod p)),
+            A.Nonempty →
+              (∀ a ∈ A, ∀ b ∈ A, ∃ u ∈ A, ∃ v ∈ A, a + b = u + v ∧ ¬(a = u ∧ b = v ∨ a = v ∧ b = u)) →
+                c * Real.log ↑p ^ 2 ≤ ↑A.card
+Spot.Blueprint.problem27_by_paths : Spot.Blueprint.Problem27
+'Green27.pascal_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Net.prepare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.select_budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.score_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.capped_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Atlas.sources_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Atlas.shift_supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Color.supply_rows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.residual_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Atlas.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.cluster_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.separated_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Net.Stable.expose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Net.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.score_pins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Radius.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Radius.packing_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Color.compress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Color.Offers.card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Color.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Green27.Color.prime_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Spot.Blueprint.problem27_by_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+Root Green27.Color.prime_lower uses 642 local declarations from 37 modules
+module Green27.Color.prime_lower SpotProgram.BuildLayout
+module Green27.Color.prime_lower SpotProgram.CappedSum
+module Green27.Color.prime_lower SpotProgram.Cheap
+module Green27.Color.prime_lower SpotProgram.Clusters
+module Green27.Color.prime_lower SpotProgram.ColorBatch
+module Green27.Color.prime_lower SpotProgram.ColorCost
+module Green27.Color.prime_lower SpotProgram.ColorLists
+module Green27.Color.prime_lower SpotProgram.ColorPath
+module Green27.Color.prime_lower SpotProgram.ColorProfile
+module Green27.Color.prime_lower SpotProgram.ColorRows
+module Green27.Color.prime_lower SpotProgram.ColorScale
+module Green27.Color.prime_lower SpotProgram.ColorSelect
+module Green27.Color.prime_lower SpotProgram.ColorSplit
+module Green27.Color.prime_lower SpotProgram.ColorStage
+module Green27.Color.prime_lower SpotProgram.Compression
+module Green27.Color.prime_lower SpotProgram.Exit
+module Green27.Color.prime_lower SpotProgram.Incidence
+module Green27.Color.prime_lower SpotProgram.Net
+module Green27.Color.prime_lower SpotProgram.NetCover
+module Green27.Color.prime_lower SpotProgram.NetTable
+module Green27.Color.prime_lower SpotProgram.NetThin
+module Green27.Color.prime_lower SpotProgram.PrimeLower
+module Green27.Color.prime_lower SpotProgram.Radius
+module Green27.Color.prime_lower SpotProgram.RadiusCost
+module Green27.Color.prime_lower SpotProgram.RadiusDescend
+module Green27.Color.prime_lower SpotProgram.RadiusPair
+module Green27.Color.prime_lower SpotProgram.RadiusRun
+module Green27.Color.prime_lower SpotProgram.RadiusStep
+module Green27.Color.prime_lower SpotProgram.Readiness
+module Green27.Color.prime_lower SpotProgram.Residual
+module Green27.Color.prime_lower SpotProgram.ScaleWindow
+module Green27.Color.prime_lower SpotProgram.ScoreNet
+module Green27.Color.prime_lower SpotProgram.ShiftNet
+module Green27.Color.prime_lower SpotProgram.ShiftRadii
+module Green27.Color.prime_lower SpotProgram.Slices
+module Green27.Color.prime_lower SpotProgram.SmallCost
+module Green27.Color.prime_lower SpotProgram.SumCounts
+Statement dependencies of Green27.Color.prime_lower = []
+Root Spot.Blueprint.problem27_by_paths uses 652 local declarations from 39 modules
+module Spot.Blueprint.problem27_by_paths SpotProgram.BuildLayout
+module Spot.Blueprint.problem27_by_paths SpotProgram.CappedSum
+module Spot.Blueprint.problem27_by_paths SpotProgram.Cheap
+module Spot.Blueprint.problem27_by_paths SpotProgram.Clusters
+module Spot.Blueprint.problem27_by_paths SpotProgram.ColorBatch
+module Spot.Blueprint.problem27_by_paths SpotProgram.ColorCost
+module Spot.Blueprint.problem27_by_paths SpotProgram.ColorFinish
+module Spot.Blueprint.problem27_by_paths SpotProgram.ColorLists
+module Spot.Blueprint.problem27_by_paths SpotProgram.ColorPath
+module Spot.Blueprint.problem27_by_paths SpotProgram.ColorProfile
+module Spot.Blueprint.problem27_by_paths SpotProgram.ColorRows
+module Spot.Blueprint.problem27_by_paths SpotProgram.ColorScale
+module Spot.Blueprint.problem27_by_paths SpotProgram.ColorSelect
+module Spot.Blueprint.problem27_by_paths SpotProgram.ColorSplit
+module Spot.Blueprint.problem27_by_paths SpotProgram.ColorStage
+module Spot.Blueprint.problem27_by_paths SpotProgram.Compression
+module Spot.Blueprint.problem27_by_paths SpotProgram.Exit
+module Spot.Blueprint.problem27_by_paths SpotProgram.Incidence
+module Spot.Blueprint.problem27_by_paths SpotProgram.Net
+module Spot.Blueprint.problem27_by_paths SpotProgram.NetCover
+module Spot.Blueprint.problem27_by_paths SpotProgram.NetTable
+module Spot.Blueprint.problem27_by_paths SpotProgram.NetThin
+module Spot.Blueprint.problem27_by_paths SpotProgram.PrimeLower
+module Spot.Blueprint.problem27_by_paths SpotProgram.Radius
+module Spot.Blueprint.problem27_by_paths SpotProgram.RadiusCost
+module Spot.Blueprint.problem27_by_paths SpotProgram.RadiusDescend
+module Spot.Blueprint.problem27_by_paths SpotProgram.RadiusPair
+module Spot.Blueprint.problem27_by_paths SpotProgram.RadiusRun
+module Spot.Blueprint.problem27_by_paths SpotProgram.RadiusStep
+module Spot.Blueprint.problem27_by_paths SpotProgram.Readiness
+module Spot.Blueprint.problem27_by_paths SpotProgram.Residual
+module Spot.Blueprint.problem27_by_paths SpotProgram.ScaleWindow
+module Spot.Blueprint.problem27_by_paths SpotProgram.ScoreNet
+module Spot.Blueprint.problem27_by_paths SpotProgram.ShiftNet
+module Spot.Blueprint.problem27_by_paths SpotProgram.ShiftRadii
+module Spot.Blueprint.problem27_by_paths SpotProgram.Slices
+module Spot.Blueprint.problem27_by_paths SpotProgram.SmallCost
+module Spot.Blueprint.problem27_by_paths SpotProgram.Statement
+module Spot.Blueprint.problem27_by_paths SpotProgram.SumCounts
+Statement dependencies of Spot.Blueprint.problem27_by_paths = [Green27.NoUniqueSums,
+ Green27.m,
+ Green27.minimum,
+ Spot.Blueprint.Problem27]

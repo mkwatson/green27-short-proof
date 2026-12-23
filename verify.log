@@ -1,0 +1,76 @@
+Lean (version 4.35.0, x86_64-unknown-linux-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+nanoda_bin 0.4.19
+Exporting both theorem roots and their dependencies
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"eb6cafb7290e8bd5f2937522d8d804f58f02bafc","version":"4.35.0"}}}
+Export bytes 108205662
+cfa8289159c30da62d338df0b5fb7eb8fdadff8d093911101605602c40d49aad  -
+Replaying with the Lean kernel
+Lean default kernel accepts the solution
+Checking with Nanoda
+def Green27.NoUniqueSums.{u_1} :
+  forall {G : Type u_1} [inst._@.SpotProgram.Statement.2517021731._hygCtx._hyg.3 : AddCommGroup G],
+  Finset G → Sort 0 :=
+  fun {G : Type u_1} [inst._@.SpotProgram.Statement.2517021731._hygCtx._hyg.3 : AddCommGroup G]
+    (A : Finset G) =>
+  forall (a : G),
+  Membership.mem A a → (forall (b : G),
+  Membership.mem A b → Exists
+    (fun (c : G) =>
+    And (Membership.mem A c)
+      (Exists
+        (fun (d : G) =>
+        And (Membership.mem A d)
+          (And (Eq (HAdd.hAdd a b) (HAdd.hAdd c d))
+            (Not (Or (And (Eq a c) (Eq b d)) (And (Eq a d) (Eq b c)))))))))
+
+def Green27.minimum.{u_2} (G : Type u_2) :
+  forall [inst._@.SpotProgram.Statement.3665597661._hygCtx._hyg.7 : AddCommGroup G], Nat :=
+  fun [inst._@.SpotProgram.Statement.3665597661._hygCtx._hyg.7 : AddCommGroup G] =>
+  InfSet.sInf
+    (Set.ofPred
+      (fun (n : Nat) =>
+      Exists
+        (fun (A : Finset G) =>
+        And (Eq (Finset.card A) n) (And (LE.le (OfNat.ofNat 2) n) (Green27.NoUniqueSums A)))))
+
+def Green27.m (n : Nat) : Nat := Green27.minimum (ZMod n)
+
+theorem Green27.Color.prime_lower :
+  Exists
+    (fun (c : Real) =>
+    And (LT.lt (OfNat.ofNat 0) c)
+      (forall (p : Nat),
+      Nat.Prime p → (forall (A : Finset (ZMod p)),
+      Finset.Nonempty A → (forall (a : ZMod p),
+        Membership.mem A a → (forall (b : ZMod p),
+        Membership.mem A b → Exists
+          (fun (u : ZMod p) =>
+          And (Membership.mem A u)
+            (Exists
+              (fun (v : ZMod p) =>
+              And (Membership.mem A v)
+                (And (Eq (HAdd.hAdd a b) (HAdd.hAdd u v))
+                  (Not (Or (And (Eq a u) (Eq b v)) (And (Eq a v) (Eq b u)))))))))) →
+      LE.le (HMul.hMul c (HPow.hPow (Real.log (Nat.cast p)) (OfNat.ofNat 2)))
+        (Nat.cast (Finset.card A))))) :=
+  _
+
+def Spot.Blueprint.Problem27 :
+  Sort 0 :=
+  Exists
+    (fun (c : Real) =>
+    And (LT.lt (OfNat.ofNat 0) c)
+      (forall (p : Nat),
+      Nat.Prime p → LE.le (OfNat.ofNat 3) p → LE.le
+        (HMul.hMul c (HPow.hPow (Real.log (Nat.cast p)) (OfNat.ofNat 2))) (Nat.cast (Green27.m p))))
+
+theorem Spot.Blueprint.problem27_by_paths : Spot.Blueprint.Problem27 := _
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 21571 declarations with no errors
