@@ -3,6 +3,7 @@ import ThreeReps
 import CollisionWalk
 import HFold
 import Staircase
+import Nonabelian
 
 #print Green27.NoUniqueSums
 #print Green27.minimum
@@ -116,7 +117,7 @@ example : ∃ c : ℝ, 0 < c ∧ ∀ p : ℕ, p.Prime → 3 ≤ p →
     c * Real.log p ^ 2 ≤ ((sInf {n : ℕ | ∃ A : Finset (ZMod p),
       A.card = n ∧ 2 ≤ n ∧ ∀ a ∈ A, ∀ b ∈ A, ∃ x ∈ A, ∃ y ∈ A, a + b = x + y ∧
       ¬ ((a = x ∧ b = y) ∨ (a = y ∧ b = x))} : ℕ) : ℝ) :=
-  Spot.Blueprint.problem27_by_paths
+  Spot.Blueprint.problem27
 
 /- Traverse statement and proof constants, including private names, until
    reaching the external libraries. Check the module list independently. -/
@@ -127,7 +128,7 @@ run_cmd do
     if [`Green27, `Spot, `SpotSumset].contains mod.getRoot then
       throwError "Unexpected import {mod}"
   for root in [``Green27.Color.prime_lower, ``Spot.Blueprint.problem27_by_paths,
-      ``Green27.Coincidence.coincidence_law] do
+      ``Green27.Coincidence.coincidence_law, ``Spot.Blueprint.problem27] do
     let mut todo := [root]
     let mut seen : NameSet := {}
     let mut mods : NameSet := {}
@@ -145,6 +146,16 @@ run_cmd do
       if mod == `SpotProgram.Statement then stmt := stmt.insert name
       for dep in c.getUsedConstantsAsSet do todo := dep :: todo
     logInfo m!"Root {root} uses {seen.toArray.size} local declarations from {mods.toArray.size} modules"
+    if root == ``Spot.Blueprint.problem27 then
+      for mod in mods.toArray do
+        unless mod.getPrefix == `SpotProgram.ShortProof ||
+            [`SpotProgram.Statement, `SpotProgram.PrimeMinimum].contains mod do
+          throwError "Unexpected dependency of the short proof on {mod}"
+      for required in [``Green27.ShortProof.pascal_half, ``Green27.ShortProof.Color.cancel,
+          ``Green27.ShortProof.score_pins, ``Green27.ShortProof.Color.long_profile] do
+        unless seen.contains required do throwError "{root} does not use {required}"
+      logInfo "Verified the short proof uses its Pascal estimate, cancellation, exit selection and long count"
+      continue
     for required in [``Green27.Coincidence.coincidence_bound, ``Green27.Coincidence.order_of_length,
         ``Green27.M4.Trail.ManyFold.component_rich, ``Green27.Coincidence.pair_width,
         ``Green27.Coincidence.common_upper, ``Green27.Color.one_trail] do
@@ -159,3 +170,88 @@ run_cmd do
       unless [``Green27.NoUniqueSums, ``Green27.m, ``Green27.minimum,
           ``Spot.Blueprint.Problem27].contains dep do
         throwError "Unexpected dependency on {dep}"
+
+#print axioms Spot.Blueprint.problem27
+#print axioms Spot.Blueprint.problem27_short_explicit
+#print axioms Spot.Blueprint.problem27_long_sums
+#print axioms Spot.Blueprint.problem27_long_sums_explicit
+#print axioms Spot.Blueprint.not_rank'
+#print axioms Spot.Blueprint.not_rank
+#print axioms Spot.Blueprint.not_rankβ
+#print axioms Spot.Chain.remaining
+#print axioms Green27.score_exit_pins
+#print axioms Spot.Blueprint.problem27_by_certificate
+
+#print axioms Green27.PairWeights.Balance.potential_iff
+#print axioms Green27.PairWeights.Balance.Potential.separates
+#print axioms Green27.PairWeights.Balance.line_invariant
+#print axioms Green27.PairWeights.Balance.ExampleThree.thirds
+#print axioms Green27.PairWeights.Balance.ExampleThree.gap
+#print axioms Green27.PairWeights.Balance.period
+#print axioms Green27.PairWeights.Balance.no_potential
+#print axioms Green27.PairWeights.Balance.complete
+#print axioms Green27.PairWeights.Balance.Accepts.bit_size
+#print axioms Green27.PairWeights.Balance.polynomial_certificate
+#print axioms Green27.PairWeights.Balance.has_verified_table
+#print axioms Green27.PairWeights.Balance.verify_sound
+#print axioms Green27.PairWeights.Balance.certificate_lower
+#print axioms Green27.PairWeights.Balance.small_lift
+#print axioms Green27.PairWeights.Balance.weights_iff
+#print axioms Green27.PairWeights.Dual.countermodel_iff
+#print axioms Green27.PairWeights.Dual.elementary_complete
+#print axioms Green27.PairWeights.Dual.real_forced
+#print axioms Green27.PairWeights.Dual.all_letters
+#print axioms Green27.PairWeights.Dual.minimal_iff_loss
+#print axioms Green27.PairWeights.Dual.complete_iff_relative
+#print axioms Green27.PairWeights.Dual.complete_iff_growth
+#print axioms Green27.PairWeights.Dual.prime_regular
+#print axioms Green27.PairWeights.Dual.prime_iff_endpoint
+#print axioms Green27.PairWeights.Color.amplify
+#print axioms Green27.PairWeights.Color.quarter
+#print axioms Green27.PairWeights.Color.save
+#print axioms Green27.PairWeights.Color.one_list
+#print axioms Green27.PairWeights.Color.endpoint
+#print axioms Green27.PairWeights.pascal_period
+#print axioms Green27.ShortProof.Color.prime_lower_explicit
+#print axioms Green27.ShortProof.Color.long_profile
+#print axioms Green27.Constant.Color.group_lower_explicit
+
+#print axioms Green27.Product.reversed_nus
+#print axioms Green27.Product.symmetrize
+#print axioms Green27.Product.swap_iff
+#print axioms Green27.Product.zero_supports
+#print axioms Green27.Product.zero_swap
+#print axioms Green27.Product.unit_unique
+#print axioms Green27.Product.one_exception
+#print axioms Green27.Product.unit_swap
+#print axioms Green27.Product.two_states
+#print axioms Green27.Product.ratio_walk
+#print axioms Green27.Product.avoid_endpoints
+#print axioms Green27.Product.solvable_unique
+#print axioms Green27.Product.solvable_ordered
+#print axioms Green27.Product.odd_reversed
+#print axioms Green27.Product.reversed_growth
+#print axioms Green27.Product.ordered_law
+#print axioms Green27.Product.nilpotent_corner
+#print axioms Green27.Weighted.Color.mass_cover_profile
+#print axioms Green27.Product.mass_of_corner
+#print axioms Green27.Product.weighted_order
+#print axioms Green27.Product.nilpotent_order
+#print axioms Green27.Product.nilpotent_lower
+#print axioms Green27.Product.nilpotent_pair_law
+#print axioms Green27.Product.nus_iff
+#print axioms Green27.Product.to_abelian
+#print axioms Green27.Product.from_abelian
+#print axioms Green27.Product.quota_upper
+#print axioms Green27.Product.model_lower
+#print axioms Green27.Product.central_fibre
+#print axioms Green27.Product.nilpotent_quota_order
+#print axioms Green27.Product.few_cosets_lower
+#print axioms Green27.Product.two_translates
+#print axioms Green27.Product.mixed_law
+#print axioms Green27.Product.Limits.one_point
+#print axioms Green27.Product.Limits.compact_space
+#print axioms Green27.Product.Limits.continuous_read
+#print axioms Green27.Product.Limits.simultaneous_limit
+#print axioms Green27.Product.Limits.quota_read
+#print axioms Green27.Coincidence.blocks_factorial

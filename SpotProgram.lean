@@ -1,3 +1,8 @@
 import SpotProgram.ColorFinish
 import SpotProgram.Inverse
 import SpotProgram.Progressions
+import SpotProgram.ShortProof.ColorFinish
+import SpotProgram.Constant.ColorFinish
+import SpotProgram.Remaining
+import SpotProgram.Torsion
+import SpotProgram.PairWeights

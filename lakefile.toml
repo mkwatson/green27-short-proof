@@ -1,6 +1,6 @@
 name = "green27"
 version = "0.1.0"
-defaultTargets = ["SpotProgram", "ThreeReps", "CollisionWalk", "HFold", "Staircase"]
+defaultTargets = ["SpotProgram", "ThreeReps", "CollisionWalk", "HFold", "Staircase", "Nonabelian"]
 
 [[require]]
 name = "mathlib"
@@ -21,3 +21,6 @@ name = "HFold"
 
 [[lean_lib]]
 name = "Staircase"
+
+[[lean_lib]]
+name = "Nonabelian"

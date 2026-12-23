@@ -66,9 +66,9 @@ lemma contacts (h : View d A j R T) (hT : T ⊆ d.W) (ha : d.W ⊆ A)
     refine ⟨B \ Z,sdiff_subset,by omega,fun y hy => ?_⟩
     obtain ⟨hy,hn⟩ := mem_sdiff.mp hy
     exact pair h (hz' y hy hn) (miss x (hb hx)) (miss y (hb hy))
-  obtain ⟨P,_,hp,X,hX,hx,hh⟩ := score_pins d.W B r hr hw (hb.trans (hu.trans hT))
-    (Hit d j R T) (fun _ _ hp _ h' => h'.mono hp) valid
-  exact ⟨P,hp,X,hX.trans (hb.trans hu),by omega,hh⟩
+  obtain ⟨P,_,hp,X,hX,hx,hh⟩ := score_exit_pins d.W B r hr hw (hb.trans (hu.trans hT))
+    (Hit d j R T) valid
+  exact ⟨P,by omega,X,hX.trans (hb.trans hu),by omega,hh⟩
 
 def zoom (E P : Finset G) := 2 • (2 • E + links (2 • E) P)
 
